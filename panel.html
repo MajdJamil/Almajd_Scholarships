@@ -66,6 +66,7 @@
 
     <main id="dashboard" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-8">
 
+        <p class="text-xs font-bold text-slate-400 -mb-4"><span class="inline-block w-2 h-2 rounded-full bg-brandGreen-500 animate-pulse ml-1.5 align-middle"></span><span id="last-update"></span></p>
         <div id="empty-note" class="hidden bg-gold-500/10 border border-gold-500/30 rounded-2xl p-4 text-sm font-bold text-navy-900">
             <i class="fa-solid fa-circle-info text-gold-700 ml-1"></i> الإحصائيات بتبلّش تتجمّع من يوم تركيب النظام. إذا الأرقام صفر، استنى كم ساعة لحد ما ييجوا زوار.
         </div>
@@ -168,7 +169,7 @@
             <div id="all-pages" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
         </section>
 
-        <p class="text-center text-xs text-slate-400 pb-6">هذه الصفحة مخفية عن محركات البحث. الأرقام مجمّعة ولا تحتوي أي بيانات شخصية عن الزوار.</p>
+        <p class="text-center text-xs text-slate-400 pb-6">هذه الصفحة مخفية عن محركات البحث. الأرقام مجمّعة ولا تحتوي أي بيانات شخصية عن الزوار. زياراتك من أي جهاز فتحت عليه اللوحة لا تُحسب.</p>
     </main>
 
     <script>
@@ -209,6 +210,10 @@
 
         let days = 7;
         let cache = null; // كل وثائق آخر 90 يوماً
+        function stamp() {
+            const el = document.getElementById('last-update');
+            if(el) el.textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG-u-nu-latn', { hour: '2-digit', minute: '2-digit' }) + ' • بيتحدّث تلقائياً كل دقيقة';
+        }
 
         async function loadStats() {
             if(cache) return cache;
@@ -340,7 +345,14 @@
             try { isAdmin = (await db.collection('admins').doc(user.uid).get()).exists; } catch(e) {}
             if(!isAdmin) { $('denied-uid').textContent = user.uid; showOnly('denied-box'); return; }
             showOnly('dashboard');
-            if(!loaded) { loaded = true; render(); loadArticles(); runChecks(); }
+            // أي جهاز يفتح منه المدير اللوحة لا تُحسب زياراته في الإحصائيات
+            try { localStorage.setItem('almajd_owner_device', '1'); } catch(e) {}
+            if(!loaded) {
+                loaded = true; render(); loadArticles(); runChecks();
+                // تحديث تلقائي كل دقيقة (فقط والصفحة ظاهرة)
+                setInterval(() => { if(!document.hidden) { cache = null; render(); loadArticles(); stamp(); } }, 60000);
+                stamp();
+            }
         });
     </script>
 </body>

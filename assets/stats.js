@@ -4,6 +4,7 @@
     try {
         if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) return;
         if (navigator.webdriver) return; // تجاهل المتصفحات الآلية
+        try { if (localStorage.getItem('almajd_owner_device') === '1') return; } catch (e) {} // جهاز مدير الموقع: لا تُحسب زياراته
         var host = location.hostname;
         if (host !== 'almajdedu.com' && host !== 'www.almajdedu.com') return; // لا نحسب التجارب المحلية
 
