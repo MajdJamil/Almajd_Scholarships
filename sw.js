@@ -1,6 +1,6 @@
 // Service worker لمنصة المجد: يجعل الموقع قابلاً للتثبيت كتطبيق ويعرض آخر نسخة محفوظة عند انقطاع الإنترنت.
 // لا يتدخل في أي طلب لموقع خارجي (Firebase، إعلانات Google، الخطوط...).
-const CACHE = 'almajd-v1';
+const CACHE = 'almajd-v2';
 const CORE = ['/', '/index.html', '/manifest.webmanifest', '/assets/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -35,7 +35,24 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // الصور والتنسيقات والسكربتات: من المحفوظ فوراً مع تحديثه بالخلفية.
+  // التنسيقات والسكربتات: من الشبكة أولاً، حتى يظهر أي تحديث للتصميم فوراً، ومن المحفوظ إن انقطع الإنترنت.
+  const isCode = /\.(css|js)$/.test(url.pathname);
+  if (isCode) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // الصور والأيقونات: من المحفوظ فوراً (أسرع) مع تحديثها بالخلفية.
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)
