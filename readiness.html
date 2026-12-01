@@ -7,11 +7,11 @@
     <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
     <title>اختبار جاهزيتي للمنحة: اعرف نسبة جاهزيتك خلال دقيقة | منصة المجد التعليمية</title>
     <meta name="description" content="اختبار مجاني من 10 أسئلة يقيس جاهزيتك للتقديم على المنح الدراسية مثل منحة الحكومة التركية والروسية، ويعطيك نصائح لرفع فرصتك وبطاقة جاهزة للمشاركة على الستوري.">
-    <link rel="canonical" href="https://almajdedu.com/readiness.html">
+    <link rel="canonical" href="https://almajdedu.com/readiness">
     <meta property="og:type" content="website">
     <meta property="og:title" content="اختبار جاهزيتي للمنحة: اعرف نسبة جاهزيتك خلال دقيقة | منصة المجد التعليمية">
     <meta property="og:description" content="اختبار مجاني من 10 أسئلة يقيس جاهزيتك للتقديم على المنح الدراسية مثل منحة الحكومة التركية والروسية، ويعطيك نصائح لرفع فرصتك وبطاقة جاهزة للمشاركة على الستوري.">
-    <meta property="og:url" content="https://almajdedu.com/readiness.html">
+    <meta property="og:url" content="https://almajdedu.com/readiness">
     <meta property="og:image" content="https://almajdedu.com/assets/readiness/og.jpg">
     <meta property="og:site_name" content="منصة المجد التعليمية">
     <meta name="twitter:card" content="summary_large_image">
@@ -471,7 +471,7 @@
             await drawCard();
             const blob = await cardBlob();
             const file = new File([blob], 'almajd-readiness.png', { type: 'image/png' });
-            const text = 'جاهزيتي لـ' + TARGETS[answers.target].label + ' ' + result.total + '% ✨ اختبر جاهزيتك أنت كمان: https://almajdedu.com/readiness.html';
+            const text = 'جاهزيتي لـ' + TARGETS[answers.target].label + ' ' + result.total + '% ✨ اختبر جاهزيتك أنت كمان: https://almajdedu.com/readiness';
             if(navigator.canShare && navigator.canShare({ files: [file] })) {
                 try { await navigator.share({ files: [file], text }); } catch(e) {}
             } else {
