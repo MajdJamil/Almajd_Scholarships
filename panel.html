@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة تحكم منصة المجد</title>
+    <link rel="icon" type="image/png" href="/logo-icon.png">
+    <meta name="theme-color" content="#150B33">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/tailwind-output.css">
+    <style>body{font-family:'Cairo',sans-serif}.num{font-variant-numeric:tabular-nums}</style>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+</head>
+<body class="bg-slateLight min-h-screen text-slate-800">
+
+    <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3">
+                <img src="/logo-icon.png" alt="منصة المجد" width="40" height="37" class="w-10 h-auto">
+                <div>
+                    <p class="font-black text-lg leading-tight">لوحة تحكم منصة المجد</p>
+                    <p class="text-xs text-slate-400 font-bold">almajdedu.com</p>
+                </div>
+            </a>
+            <div id="top-actions" class="hidden items-center gap-3 flex-wrap">
+            <div class="flex items-center gap-1 bg-white/10 rounded-xl p-1 text-sm font-bold" id="range-tabs">
+                <button data-days="1" class="px-3 py-1.5 rounded-lg">اليوم</button>
+                <button data-days="7" class="px-3 py-1.5 rounded-lg">7 أيام</button>
+                <button data-days="30" class="px-3 py-1.5 rounded-lg">30 يوم</button>
+                <button data-days="90" class="px-3 py-1.5 rounded-lg">90 يوم</button>
+            </div>
+            <button onclick="auth.signOut()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold"><i class="fa-solid fa-right-from-bracket ml-1"></i> خروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- بوابة الدخول: اللوحة لا تظهر ولا تُحمّل أرقامها إلا لحساب مشرف -->
+    <section id="login-box" class="hidden max-w-md mx-auto mt-16 mx-4 sm:mx-auto bg-white rounded-3xl border border-slate-200 shadow-xl p-8 space-y-4">
+        <div class="text-center space-y-2">
+            <i class="fa-solid fa-lock text-3xl text-gold-700"></i>
+            <h1 class="text-2xl font-black text-navy-900">دخول لوحة التحكم</h1>
+            <p class="text-sm text-slate-500 font-semibold">ادخل بنفس حسابك على موقع المجد</p>
+        </div>
+        <input id="login-email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" class="w-full bg-slateLight border border-slate-300 rounded-xl px-4 py-3 font-bold">
+        <input id="login-pass" type="password" placeholder="كلمة المرور" autocomplete="current-password" class="w-full bg-slateLight border border-slate-300 rounded-xl px-4 py-3 font-bold">
+        <button onclick="doLogin()" class="w-full py-3 bg-gradient-to-r from-gold-500 to-gold-600 text-navy-900 font-extrabold rounded-xl shadow-lg">دخول</button>
+        <p id="login-msg" class="hidden text-sm text-red-600 font-bold text-center"></p>
+    </section>
+
+    <section id="denied-box" class="hidden max-w-lg mx-4 sm:mx-auto mt-16 bg-white rounded-3xl border border-red-200 shadow-xl p-8 text-center space-y-4">
+        <i class="fa-solid fa-user-lock text-4xl text-red-400"></i>
+        <h1 class="text-xl font-black text-navy-900">هذا الحساب مش مصرّح له يفتح اللوحة</h1>
+        <p class="text-sm text-slate-500 font-semibold">إذا هذا حسابك كمدير للموقع، انسخ الرقم تحت وأضفه في Firebase ضمن مجموعة admins:</p>
+        <div class="flex items-center gap-2">
+            <code id="denied-uid" class="flex-1 block bg-slateLight border border-slate-200 rounded-xl p-3 text-sm break-all select-all" dir="ltr"></code>
+            <button onclick="navigator.clipboard.writeText(document.getElementById('denied-uid').textContent); this.textContent='تم النسخ ✓'" class="shrink-0 bg-navy-900 text-white font-bold text-sm rounded-xl px-4 py-3">نسخ</button>
+        </div>
+        <button onclick="auth.signOut()" class="text-sm font-bold text-slate-500 hover:text-navy-900">تسجيل خروج</button>
+    </section>
+
+    <main id="dashboard" class="hidden max-w-7xl mx-auto px-4 py-8 space-y-8">
+
+        <div id="empty-note" class="hidden bg-gold-500/10 border border-gold-500/30 rounded-2xl p-4 text-sm font-bold text-navy-900">
+            <i class="fa-solid fa-circle-info text-gold-700 ml-1"></i> الإحصائيات بتبلّش تتجمّع من يوم تركيب النظام. إذا الأرقام صفر، استنى كم ساعة لحد ما ييجوا زوار.
+        </div>
+        <div id="error-note" class="hidden bg-red-50 border border-red-200 rounded-2xl p-4 text-sm font-bold text-red-700">
+            <i class="fa-solid fa-triangle-exclamation ml-1"></i> تعذّر تحميل الإحصائيات. تأكد إنك نشرت قواعد الأمان الجديدة على Firebase.
+        </div>
+
+        <!-- الأرقام الرئيسية -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                <p class="text-xs font-bold text-slate-500"><i class="fa-solid fa-eye text-gold-700 ml-1"></i> مشاهدات الصفحات</p>
+                <p id="k-views" class="num text-3xl font-black text-navy-900 mt-2">—</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                <p class="text-xs font-bold text-slate-500"><i class="fa-solid fa-users text-gold-700 ml-1"></i> الزوار</p>
+                <p id="k-visitors" class="num text-3xl font-black text-navy-900 mt-2">—</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                <p class="text-xs font-bold text-slate-500"><i class="fa-solid fa-user-plus text-gold-700 ml-1"></i> زوار جدد</p>
+                <p id="k-new" class="num text-3xl font-black text-navy-900 mt-2">—</p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                <p class="text-xs font-bold text-slate-500"><i class="fa-solid fa-layer-group text-gold-700 ml-1"></i> صفحات لكل زائر</p>
+                <p id="k-ppv" class="num text-3xl font-black text-navy-900 mt-2">—</p>
+            </div>
+        </section>
+
+        <!-- الرسم البياني -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h2 class="font-black text-navy-900"><i class="fa-solid fa-chart-column text-gold-700 ml-1"></i> الزيارات يوم بيوم</h2>
+                <div class="flex items-center gap-4 text-xs font-bold text-slate-500">
+                    <span><span class="inline-block w-3 h-3 rounded bg-navy-700 align-middle ml-1"></span>مشاهدات</span>
+                    <span><span class="inline-block w-3 h-3 rounded bg-gold-500 align-middle ml-1"></span>زوار</span>
+                </div>
+            </div>
+            <div id="chart" class="w-full overflow-x-auto"></div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <h2 class="font-black text-navy-900 mb-4"><i class="fa-solid fa-file-lines text-gold-700 ml-1"></i> أكثر الصفحات زيارة</h2>
+                <div id="top-pages" class="space-y-3"></div>
+            </div>
+            <div class="space-y-6">
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                    <h2 class="font-black text-navy-900 mb-4"><i class="fa-solid fa-route text-gold-700 ml-1"></i> من وين جايين الزوار</h2>
+                    <div id="sources" class="space-y-3"></div>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                    <h2 class="font-black text-navy-900 mb-4"><i class="fa-solid fa-mobile-screen text-gold-700 ml-1"></i> الأجهزة</h2>
+                    <div id="devices" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- مشاهدات المقالات (منذ البداية) -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <h2 class="font-black text-navy-900 mb-1"><i class="fa-solid fa-newspaper text-gold-700 ml-1"></i> مشاهدات المقالات منذ نشرها</h2>
+            <p class="text-xs text-slate-500 font-semibold mb-4">من العدّاد الظاهر تحت كل مقال على الموقع</p>
+            <div id="articles" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- حالة الموقع -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="font-black text-navy-900"><i class="fa-solid fa-heart-pulse text-gold-700 ml-1"></i> فحص حالة الموقع</h2>
+                    <button onclick="runChecks()" class="text-xs font-bold text-navy-900 bg-slateLight border border-slate-200 rounded-lg px-3 py-1.5"><i class="fa-solid fa-rotate ml-1"></i> افحص الآن</button>
+                </div>
+                <div id="checks" class="space-y-2"></div>
+            </div>
+
+            <!-- روابط الإدارة -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <h2 class="font-black text-navy-900 mb-4"><i class="fa-solid fa-link text-gold-700 ml-1"></i> كل حساباتك وأدواتك</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-bold">
+                    <a target="_blank" rel="noopener" href="https://adsense.google.com" class="flex items-center gap-3 bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500"><i class="fa-solid fa-sack-dollar text-gold-700 text-lg w-6 text-center"></i><span>AdSense<span class="block text-xs text-slate-500 font-semibold">الإعلانات والأرباح</span></span></a>
+                    <a target="_blank" rel="noopener" href="https://search.google.com/search-console?resource_id=sc-domain:almajdedu.com" class="flex items-center gap-3 bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500"><i class="fa-brands fa-google text-gold-700 text-lg w-6 text-center"></i><span>Search Console<span class="block text-xs text-slate-500 font-semibold">ظهورك ببحث Google</span></span></a>
+                    <a target="_blank" rel="noopener" href="https://github.com/MajdJamil/Almajd_Scholarships" class="flex items-center gap-3 bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500"><i class="fa-brands fa-github text-gold-700 text-lg w-6 text-center"></i><span>GitHub<span class="block text-xs text-slate-500 font-semibold">كود الموقع وكل ملفاته</span></span></a>
+                    <a target="_blank" rel="noopener" href="https://console.firebase.google.com/project/almajd-platform/firestore" class="flex items-center gap-3 bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500"><i class="fa-solid fa-fire text-gold-700 text-lg w-6 text-center"></i><span>Firebase<span class="block text-xs text-slate-500 font-semibold">حسابات الطلاب والبيانات</span></span></a>
+                    <a target="_blank" rel="noopener" href="https://dash.cloudflare.com" class="flex items-center gap-3 bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500"><i class="fa-solid fa-globe text-gold-700 text-lg w-6 text-center"></i><span>Cloudflare<span class="block text-xs text-slate-500 font-semibold">الدومين وتجديده</span></span></a>
+                    <a target="_blank" rel="noopener" href="https://github.com/MajdJamil/Almajd_Scholarships/actions" class="flex items-center gap-3 bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500"><i class="fa-solid fa-gears text-gold-700 text-lg w-6 text-center"></i><span>GitHub Actions<span class="block text-xs text-slate-500 font-semibold">حالة نشر التحديثات</span></span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- تفاصيل الموقع -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <h2 class="font-black text-navy-900 mb-4"><i class="fa-solid fa-circle-info text-gold-700 ml-1"></i> تفاصيل الموقع والأكواد</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 text-sm">
+                <dl class="divide-y divide-slate-100" id="info-a"></dl>
+                <dl class="divide-y divide-slate-100" id="info-b"></dl>
+            </div>
+        </section>
+
+        <!-- كل الصفحات -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <h2 class="font-black text-navy-900 mb-4"><i class="fa-solid fa-sitemap text-gold-700 ml-1"></i> كل صفحات الموقع <span id="pages-count" class="text-xs text-slate-400"></span></h2>
+            <div id="all-pages" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+        </section>
+
+        <p class="text-center text-xs text-slate-400 pb-6">هذه الصفحة مخفية عن محركات البحث. الأرقام مجمّعة ولا تحتوي أي بيانات شخصية عن الزوار.</p>
+    </main>
+
+    <script>
+        firebase.initializeApp({
+            apiKey: "AIzaSyBIFGsFztv5P3za54jo9vr9etHh5e_yhVg",
+            authDomain: "almajd-platform.firebaseapp.com",
+            projectId: "almajd-platform",
+            storageBucket: "almajd-platform.firebasestorage.app",
+            messagingSenderId: "732881644079",
+            appId: "1:732881644079:web:31ecc4445e6aa306d934da"
+        });
+        const db = firebase.firestore();
+        const $ = id => document.getElementById(id);
+        const fmt = n => Number(n || 0).toLocaleString('en-US');
+        const esc = s => { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+        const TZ = 'Asia/Jerusalem';
+        const dayStr = d => d.toLocaleDateString('en-CA', { timeZone: TZ });
+
+        const PAGE_NAMES = {
+            'home': 'الصفحة الرئيسية',
+            'readiness': 'اختبار الجاهزية للمنحة',
+            'panel': 'لوحة التحكم',
+            'guides~turkiye-burslari': 'مقال: منحة الحكومة التركية',
+            'guides~russian-government-scholarship': 'مقال: منحة الحكومة الروسية',
+            'guides~complete-scholarship-guide': 'مقال: الدليل الشامل للتقديم',
+            'guides~motivation-letter': 'مقال: رسالة الدوافع',
+            'guides~academic-cv': 'مقال: السيرة الذاتية الأكاديمية',
+            'guides~scholarship-interview': 'مقال: المقابلات الشخصية',
+            'guides~scholarship-mistakes': 'مقال: أخطاء تؤدي لرفض المنحة',
+            'guides~language-tests': 'مقال: اختبارات اللغة',
+            'guides~choose-major-university': 'مقال: اختيار التخصص والجامعة'
+        };
+        const SOURCE_INFO = {
+            google: ['بحث Google', 'fa-brands fa-google'], instagram: ['إنستغرام', 'fa-brands fa-instagram'], facebook: ['فيسبوك', 'fa-brands fa-facebook'],
+            whatsapp: ['واتساب', 'fa-brands fa-whatsapp'], telegram: ['تليغرام', 'fa-brands fa-telegram'], app: ['تطبيق المجد', 'fa-solid fa-mobile-screen-button'],
+            direct: ['مباشر أو واتساب', 'fa-solid fa-arrow-pointer'], 'search-other': ['محركات بحث أخرى', 'fa-solid fa-magnifying-glass'], other: ['مواقع أخرى', 'fa-solid fa-globe']
+        };
+
+        let days = 7;
+        let cache = null; // كل وثائق آخر 90 يوماً
+
+        async function loadStats() {
+            if(cache) return cache;
+            const from = dayStr(new Date(Date.now() - 89 * 86400000));
+            const snap = await db.collection('siteStats').where('date', '>=', from).get();
+            cache = snap.docs.map(d => d.data());
+            return cache;
+        }
+
+        function barRow(label, icon, value, max, color) {
+            const pct = max ? Math.round(value / max * 100) : 0;
+            return `<div><div class="flex items-center justify-between text-sm font-bold mb-1"><span class="text-navy-900">${icon ? `<i class="${icon} text-gold-700 ml-1.5 w-4 text-center"></i>` : ''}${esc(label)}</span><span class="num text-slate-600">${fmt(value)}</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${color || 'bg-navy-700'}" style="width:${Math.max(pct, value ? 3 : 0)}%"></div></div></div>`;
+        }
+
+        async function render() {
+            document.querySelectorAll('#range-tabs button').forEach(b => {
+                const on = Number(b.dataset.days) === days;
+                b.className = 'px-3 py-1.5 rounded-lg ' + (on ? 'bg-gold-500 text-navy-900' : 'text-slate-200 hover:bg-white/10');
+            });
+            let rows;
+            try { rows = await loadStats(); $('error-note').classList.add('hidden'); }
+            catch(e) { $('error-note').classList.remove('hidden'); rows = []; }
+
+            const dates = [];
+            for(let i = days - 1; i >= 0; i--) dates.push(dayStr(new Date(Date.now() - i * 86400000)));
+            const inRange = rows.filter(r => dates.includes(r.date));
+            const sum = key => inRange.filter(r => r.key === key).reduce((a, r) => a + (r.count || 0), 0);
+            const group = prefix => {
+                const m = {};
+                inRange.filter(r => r.key.startsWith(prefix)).forEach(r => { const k = r.key.slice(prefix.length); m[k] = (m[k] || 0) + (r.count || 0); });
+                return Object.entries(m).sort((a, b) => b[1] - a[1]);
+            };
+
+            const views = sum('total'), visitors = sum('visitors');
+            $('k-views').textContent = fmt(views);
+            $('k-visitors').textContent = fmt(visitors);
+            $('k-new').textContent = fmt(sum('new-visitors'));
+            $('k-ppv').textContent = visitors ? (views / visitors).toFixed(1) : '—';
+            $('empty-note').classList.toggle('hidden', rows.length > 0);
+
+            // الرسم البياني
+            const perDay = dates.map(d => ({ d, v: rows.filter(r => r.date === d && r.key === 'total').reduce((a, r) => a + r.count, 0), u: rows.filter(r => r.date === d && r.key === 'visitors').reduce((a, r) => a + r.count, 0) }));
+            const max = Math.max(1, ...perDay.map(x => x.v));
+            const colW = days <= 7 ? 64 : days <= 30 ? 22 : 9, H = 180;
+            const w = Math.max(perDay.length * colW, 300);
+            let svg = `<svg viewBox="0 0 ${w} ${H + 30}" width="100%" height="${H + 30}" preserveAspectRatio="none" style="min-width:${Math.min(w, 900)}px">`;
+            perDay.slice().reverse().forEach((x, i) => {
+                const xi = i * colW, bw = colW * 0.38;
+                const hv = x.v / max * H, hu = x.u / max * H;
+                svg += `<rect x="${xi + colW * 0.1}" y="${H - hv}" width="${bw}" height="${hv}" rx="3" fill="#3A1E82"><title>${x.d}: ${x.v} مشاهدة</title></rect>`;
+                svg += `<rect x="${xi + colW * 0.1 + bw + 2}" y="${H - hu}" width="${bw}" height="${hu}" rx="3" fill="#E0A808"><title>${x.d}: ${x.u} زائر</title></rect>`;
+                if(days <= 30 && (days <= 7 || i % 5 === 0)) svg += `<text x="${xi + colW / 2}" y="${H + 20}" font-size="11" text-anchor="middle" fill="#64748b" font-family="Cairo">${x.d.slice(5).replace('-', '/')}</text>`;
+            });
+            svg += '</svg>';
+            $('chart').innerHTML = svg;
+
+            const pages = group('page~');
+            $('top-pages').innerHTML = pages.length ? pages.slice(0, 12).map(([k, v]) => barRow(PAGE_NAMES[k] || k.replace(/~/g, '/'), '', v, pages[0][1])).join('') : '<p class="text-sm text-slate-400 font-bold">لا توجد بيانات بعد</p>';
+            const srcs = group('src~');
+            $('sources').innerHTML = srcs.length ? srcs.map(([k, v]) => barRow((SOURCE_INFO[k] || [k])[0], (SOURCE_INFO[k] || [null, 'fa-solid fa-globe'])[1], v, srcs[0][1], 'bg-gold-500')).join('') : '<p class="text-sm text-slate-400 font-bold">لا توجد بيانات بعد</p>';
+            const devs = group('dev~'), devTotal = devs.reduce((a, x) => a + x[1], 0);
+            $('devices').innerHTML = devs.length ? devs.map(([k, v]) => barRow((k === 'mobile' ? 'جوال' : 'كمبيوتر') + ' (' + Math.round(v / devTotal * 100) + '%)', k === 'mobile' ? 'fa-solid fa-mobile-screen' : 'fa-solid fa-desktop', v, devTotal, 'bg-brandGreen-500')).join('') : '<p class="text-sm text-slate-400 font-bold">لا توجد بيانات بعد</p>';
+        }
+
+        async function loadArticles() {
+            const slugs = Object.keys(PAGE_NAMES).filter(k => k.startsWith('guides~')).map(k => k.slice(7));
+            const res = await Promise.all(slugs.map(s => db.collection('articleViews').doc(s).get().then(d => [s, d.exists ? (d.data().count || 0) : 0]).catch(() => [s, 0])));
+            res.sort((a, b) => b[1] - a[1]);
+            const max = Math.max(1, ...res.map(r => r[1]));
+            $('articles').innerHTML = res.map(([s, c]) => `<a href="/guides/${s}.html" target="_blank" class="block bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500">${barRow(PAGE_NAMES['guides~' + s].replace('مقال: ', ''), '', c, max, 'bg-gold-500')}</a>`).join('');
+        }
+
+        async function runChecks() {
+            const box = $('checks');
+            box.innerHTML = '<p class="text-sm text-slate-400 font-bold">جاري الفحص...</p>';
+            const t = Date.now();
+            const get = async u => { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'c=' + t, { cache: 'no-store' }); return { ok: r.ok, text: await r.text() }; } catch(e) { return { ok: false, text: '' }; } };
+            const [home, ads, sm, robots, mf, sw] = await Promise.all(['/', '/ads.txt', '/sitemap.xml', '/robots.txt', '/manifest.webmanifest', '/sw.js'].map(get));
+            const urls = (sm.text.match(/<loc>/g) || []).length;
+            const swVer = (sw.text.match(/almajd-v\d+/) || [''])[0];
+            const items = [
+                [home.ok, 'الموقع شغّال', 'الصفحة الرئيسية بتفتح'],
+                [home.text.includes('ca-pub-9004922170438693'), 'كود AdSense مركّب', 'موجود بالصفحة الرئيسية'],
+                [ads.ok && ads.text.includes('pub-9004922170438693'), 'ملف ads.txt', 'شغّال وفيه رقم حسابك'],
+                [sm.ok && urls > 0, 'خريطة الموقع (sitemap)', urls + ' صفحة مسجّلة لـGoogle'],
+                [robots.ok && robots.text.includes('Sitemap'), 'ملف robots.txt', 'بيدلّ Google على الخريطة'],
+                [mf.ok, 'التطبيق (PWA)', 'ملف التطبيق شغّال'],
+                [sw.ok, 'العمل بدون إنترنت', swVer ? 'النسخة ' + swVer : ''],
+                [home.text.includes('/assets/stats.js'), 'نظام الإحصائيات', 'مركّب على الصفحات']
+            ];
+            box.innerHTML = items.map(([ok, title, desc]) => `<div class="flex items-center gap-3 bg-slateLight border ${ok ? 'border-slate-200' : 'border-red-200 bg-red-50'} rounded-xl px-4 py-3"><i class="fa-solid ${ok ? 'fa-circle-check text-brandGreen-500' : 'fa-circle-xmark text-red-500'} text-lg"></i><div><p class="font-bold text-sm text-navy-900">${title}</p><p class="text-xs text-slate-500 font-semibold">${ok ? desc : 'في مشكلة، راجعها'}</p></div></div>`).join('');
+
+            const info = [
+                ['الدومين', 'almajdedu.com'], ['الاستضافة', 'GitHub Pages (مجانية)'], ['تسجيل الدومين', 'Cloudflare، التجديد السنوي تقريباً آخر آب'],
+                ['مستودع الكود', 'MajdJamil/Almajd_Scholarships'], ['رقم ناشر AdSense', 'ca-pub-9004922170438693'], ['مشروع Firebase', 'almajd-platform'],
+                ['نسخة التطبيق (الكاش)', swVer || '—'], ['صفحات بخريطة Google', String(urls)], ['واتساب المنصة', '+970 567 892 330'], ['بريد المنصة', 'almajd.admissions@gmail.com']
+            ];
+            const half = Math.ceil(info.length / 2);
+            const dl = arr => arr.map(([k, v]) => `<div class="flex items-center justify-between gap-4 py-2.5"><dt class="text-slate-500 font-bold">${k}</dt><dd class="font-black text-navy-900 text-left break-all" dir="auto">${esc(v)}</dd></div>`).join('');
+            $('info-a').innerHTML = dl(info.slice(0, half));
+            $('info-b').innerHTML = dl(info.slice(half));
+
+            const locs = (sm.text.match(/<loc>([^<]+)<\/loc>/g) || []).map(x => x.replace(/<\/?loc>/g, ''));
+            $('pages-count').textContent = '(' + locs.length + ')';
+            $('all-pages').innerHTML = locs.map(u => { const p = new URL(u).pathname; const key = p === '/' ? 'home' : p.slice(1).replace(/\.html$/, '').replace(/\//g, '~'); return `<a href="${p}" target="_blank" class="flex items-center justify-between gap-3 bg-slateLight border border-slate-200 rounded-xl px-4 py-2.5 hover:border-gold-500"><span class="font-bold text-sm text-navy-900">${esc(PAGE_NAMES[key] || p)}</span><span class="text-xs text-slate-400 font-semibold" dir="ltr">${esc(p)}</span></a>`; }).join('');
+        }
+
+        document.querySelectorAll('#range-tabs button').forEach(b => b.addEventListener('click', () => { days = Number(b.dataset.days); render(); }));
+
+        const auth = firebase.auth();
+        function showOnly(id) {
+            ['login-box', 'denied-box', 'dashboard'].forEach(x => $(x).classList.toggle('hidden', x !== id));
+            $('top-actions').classList.toggle('hidden', id !== 'dashboard');
+            $('top-actions').classList.toggle('flex', id === 'dashboard');
+        }
+        function doLogin() {
+            $('login-msg').classList.add('hidden');
+            auth.signInWithEmailAndPassword($('login-email').value.trim(), $('login-pass').value).catch(() => {
+                $('login-msg').textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+                $('login-msg').classList.remove('hidden');
+            });
+        }
+        $('login-pass').addEventListener('keydown', e => { if(e.key === 'Enter') doLogin(); });
+
+        let loaded = false;
+        auth.onAuthStateChanged(async user => {
+            if(!user) { showOnly('login-box'); return; }
+            let isAdmin = false;
+            try { isAdmin = (await db.collection('admins').doc(user.uid).get()).exists; } catch(e) {}
+            if(!isAdmin) { $('denied-uid').textContent = user.uid; showOnly('denied-box'); return; }
+            showOnly('dashboard');
+            if(!loaded) { loaded = true; render(); loadArticles(); runChecks(); }
+        });
+    </script>
+</body>
+</html>

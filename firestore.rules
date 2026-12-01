@@ -14,5 +14,33 @@ service cloud.firestore {
                     && request.resource.data.count == resource.data.count + 1;
       allow delete: if false;
     }
+
+    // مدير الموقع: يُضاف يدوياً من لوحة Firebase (مجموعة admins، ومعرّف الوثيقة = UID الحساب)
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // قائمة المدراء: كل حساب يقدر يتحقق من نفسه فقط، ولا أحد يقدر يضيف نفسه من الموقع
+    match /admins/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // إحصائيات الموقع المجمّعة (لوحة panel.html): يقرؤها المدير فقط، وكل زائر يقدر يزيد العدّاد بمقدار 1 فقط
+    // معرّف الوثيقة = التاريخ__المفتاح، مثل 2026-12-01__page~readiness
+    match /siteStats/{statId} {
+      allow read: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['count', 'date', 'key'])
+                    && request.resource.data.count == 1
+                    && request.resource.data.date is string
+                    && request.resource.data.date.size() == 10
+                    && request.resource.data.key is string
+                    && request.resource.data.key.size() <= 100
+                    && statId == request.resource.data.date + '__' + request.resource.data.key;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count'])
+                    && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
   }
 }
