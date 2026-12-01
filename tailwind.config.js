@@ -2,6 +2,7 @@
 module.exports = {
     content: [
         "./index.html",
+        "./readiness.html",
         "./guides/*.html",
         "./assets/*.js"
     ],
