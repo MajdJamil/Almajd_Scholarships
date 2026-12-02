@@ -226,6 +226,14 @@
             return cache;
         }
 
+        // التحديث التلقائي: نقرأ وثائق اليوم بس (بدل كل الـ90 يوم) لتوفير القراءات
+        async function refreshToday() {
+            if(!cache) return loadStats();
+            const today = dayStr(new Date());
+            const snap = await db.collection('siteStats').where('date', '==', today).get();
+            cache = cache.filter(d => d.date !== today).concat(snap.docs.map(d => d.data()));
+        }
+
         function barRow(label, icon, value, max, color) {
             const pct = max ? Math.round(value / max * 100) : 0;
             return `<div><div class="flex items-center justify-between text-sm font-bold mb-1"><span class="text-navy-900">${icon ? `<i class="${icon} text-gold-700 ml-1.5 w-4 text-center"></i>` : ''}${esc(label)}</span><span class="num text-slate-600">${fmt(value)}</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full rounded-full ${color || 'bg-navy-700'}" style="width:${Math.max(pct, value ? 3 : 0)}%"></div></div></div>`;
@@ -353,7 +361,7 @@
             if(!loaded) {
                 loaded = true; render(); loadArticles(); runChecks();
                 // تحديث تلقائي كل دقيقة (فقط والصفحة ظاهرة)
-                setInterval(() => { if(!document.hidden) { cache = null; render(); loadArticles(); stamp(); } }, 60000);
+                setInterval(async () => { if(!document.hidden) { await refreshToday(); render(); stamp(); } }, 60000);
                 stamp();
             }
         });
