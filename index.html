@@ -4647,7 +4647,7 @@
             wrap.classList.remove('hidden');
             const catLabel = (guideCategories.find(c => c.key === featured.category) || {}).label || '';
             card.innerHTML = `
-                <a href="guides/${featured.slug}.html" class="group block bg-navy-900 rounded-3xl shadow-2xl border border-gold-500/30 overflow-hidden hover:shadow-2xl transition-all duration-300">
+                <a href="/guides/${featured.slug}" class="group block bg-navy-900 rounded-3xl shadow-2xl border border-gold-500/30 overflow-hidden hover:shadow-2xl transition-all duration-300">
                     <div class="grid grid-cols-1 md:grid-cols-5">
                         <div class="md:col-span-2 relative h-48 md:h-full min-h-[220px]">
                             <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=70" alt="${featured.title}" loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -4671,7 +4671,7 @@
         function renderGuideCard(guide) {
             const catLabel = (guideCategories.find(c => c.key === guide.category) || {}).label || '';
             return `
-                <a href="guides/${guide.slug}.html" class="group bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-7 flex flex-col gap-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                <a href="/guides/${guide.slug}" class="group bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-7 flex flex-col gap-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 shrink-0 bg-navy-900 text-gold-400 rounded-2xl flex items-center justify-center text-xl shadow-md">
                             <i class="fa-solid ${guide.icon}"></i>
@@ -4720,7 +4720,7 @@
             )).then(results => {
                 const top = results.sort((a, b) => b.views - a.views).slice(0, 3);
                 container.innerHTML = top.map(g => `
-                    <a href="guides/${g.slug}.html" class="group bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center gap-4 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                    <a href="/guides/${g.slug}" class="group bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex items-center gap-4 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
                         <div class="w-11 h-11 shrink-0 bg-navy-900 text-gold-400 rounded-xl flex items-center justify-center text-lg">
                             <i class="fa-solid ${g.icon}"></i>
                         </div>

@@ -188,9 +188,9 @@
     <script>
         // ===== اختبار جاهزيتي للمنحة: كل الحساب يتم في متصفح الطالب، ولا تُرسل أي إجابة لأي خادم =====
         const TARGETS = {
-            tr: { label: 'منحة الحكومة التركية', short: 'تركيا', flag: '🇹🇷', guide: 'guides/turkiye-burslari.html' },
-            ru: { label: 'منحة الحكومة الروسية', short: 'روسيا', flag: '🇷🇺', guide: 'guides/russian-government-scholarship.html' },
-            other: { label: 'المنح الدراسية', short: 'المنح', flag: '🎓', guide: 'guides/complete-scholarship-guide.html' }
+            tr: { label: 'منحة الحكومة التركية', short: 'تركيا', flag: '🇹🇷', guide: '/guides/turkiye-burslari' },
+            ru: { label: 'منحة الحكومة الروسية', short: 'روسيا', flag: '🇷🇺', guide: '/guides/russian-government-scholarship' },
+            other: { label: 'المنح الدراسية', short: 'المنح', flag: '🎓', guide: '/guides/complete-scholarship-guide' }
         };
 
         const QUESTIONS = [
@@ -318,11 +318,11 @@
             const p = r.parts, tips = [];
             const add = (lost, icon, text, link, linkText) => { if(lost > 0) tips.push({ lost, icon, text, link, linkText }); };
             add(30 - p.academic, 'fa-graduation-cap', 'المعدل هو العامل الأهم في أغلب المنح. إذا لسا بتدرس، كل علامة إضافية بتفرق. وإذا معدلك نهائي، عوّضه بملف أنشطة ولغة أقوى.', TARGETS[a.target].guide, 'اقرأ شروط المنحة');
-            add(15 - p.language, 'fa-language', 'شهادة لغة (مثل IELTS أو Duolingo) بتقوّي ملفك حتى لو ما كانت إلزامية.', 'guides/language-tests.html', 'دليل اختبارات اللغة');
-            add(15 - p.activities, 'fa-hand-holding-heart', 'وثّق أي تطوع أو مسابقة أو دورة عملتها بشهادة أو رسالة. اللجان بتدوّر على الطالب المميز مش بس المعدل.', 'guides/academic-cv.html', 'كيف تبني سيرتك الأكاديمية');
+            add(15 - p.language, 'fa-language', 'شهادة لغة (مثل IELTS أو Duolingo) بتقوّي ملفك حتى لو ما كانت إلزامية.', '/guides/language-tests', 'دليل اختبارات اللغة');
+            add(15 - p.activities, 'fa-hand-holding-heart', 'وثّق أي تطوع أو مسابقة أو دورة عملتها بشهادة أو رسالة. اللجان بتدوّر على الطالب المميز مش بس المعدل.', '/guides/academic-cv', 'كيف تبني سيرتك الأكاديمية');
             add(10 - p.passport, 'fa-passport', 'ابدأ باستخراج أو تجديد جواز السفر من هلأ، لأنه بياخد وقت وبتحتاجه للتقديم والتأشيرة.', null, null);
             add(10 - p.attest, 'fa-stamp', 'صدّق شهاداتك وترجمها مبكراً، لأن المعاملات الرسمية بتطوّل. فريق المجد بيساعدك فيها.', 'https://wa.me/970567892330?text=مرحباً،%20بدي%20مساعدة%20بتصديق%20وترجمة%20شهاداتي', 'اسأل فريق المجد');
-            add(10 - p.letter, 'fa-pen-nib', 'رسالة الدوافع ممكن تقلب النتيجة لصالحك. ابدأ بمسودة واطلب حدا يراجعها.', 'guides/motivation-letter.html', 'دليل رسالة الدوافع');
+            add(10 - p.letter, 'fa-pen-nib', 'رسالة الدوافع ممكن تقلب النتيجة لصالحك. ابدأ بمسودة واطلب حدا يراجعها.', '/guides/motivation-letter', 'دليل رسالة الدوافع');
             return tips.sort((x, y) => y.lost - x.lost).slice(0, 4);
         }
 

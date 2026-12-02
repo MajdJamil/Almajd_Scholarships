@@ -296,7 +296,7 @@
             const res = await Promise.all(slugs.map(s => db.collection('articleViews').doc(s).get().then(d => [s, d.exists ? (d.data().count || 0) : 0]).catch(() => [s, 0])));
             res.sort((a, b) => b[1] - a[1]);
             const max = Math.max(1, ...res.map(r => r[1]));
-            $('articles').innerHTML = res.map(([s, c]) => `<a href="/guides/${s}.html" target="_blank" class="block bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500">${barRow(PAGE_NAMES['guides~' + s].replace('مقال: ', ''), '', c, max, 'bg-gold-500')}</a>`).join('');
+            $('articles').innerHTML = res.map(([s, c]) => `<a href="/guides/${s}" target="_blank" class="block bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500">${barRow(PAGE_NAMES['guides~' + s].replace('مقال: ', ''), '', c, max, 'bg-gold-500')}</a>`).join('');
         }
 
         async function runChecks() {
