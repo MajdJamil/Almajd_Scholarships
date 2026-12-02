@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/tailwind-output.css">
     <style>body{font-family:'Cairo',sans-serif}.num{font-variant-numeric:tabular-nums}</style>
+    <script src="/assets/scholarship-pages.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -203,6 +204,7 @@
             'guides~language-tests': 'مقال: اختبارات اللغة',
             'guides~choose-major-university': 'مقال: اختيار التخصص والجامعة'
         };
+        Object.assign(PAGE_NAMES, window.SCHOLARSHIP_PAGE_TITLES || {});
         const SOURCE_INFO = {
             google: ['بحث Google', 'fa-brands fa-google'], instagram: ['إنستغرام', 'fa-brands fa-instagram'], facebook: ['فيسبوك', 'fa-brands fa-facebook'],
             whatsapp: ['واتساب', 'fa-brands fa-whatsapp'], telegram: ['تليغرام', 'fa-brands fa-telegram'], app: ['تطبيق المجد', 'fa-solid fa-mobile-screen-button'],

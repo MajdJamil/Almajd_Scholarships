@@ -5,6 +5,7 @@ module.exports = {
         "./panel.html",
         "./readiness.html",
         "./guides/*.html",
+        "./scholarships/*.html",
         "./assets/*.js"
     ],
     theme: {

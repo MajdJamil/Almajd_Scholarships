@@ -22,11 +22,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Generate scholarship pages from data/scholarship-pages.json
+        run: node scripts/build-scholarship-pages.js
+
       - name: Build tailwind-output.css from current content
         run: npm run build:css
 
-      - name: Commit tailwind-output.css if it changed
+      - name: Commit generated files if they changed
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: rebuild tailwind css [automated]"
-          file_pattern: assets/tailwind-output.css
+          commit_message: "chore: rebuild tailwind css and scholarship pages [automated]"
+          file_pattern: assets/tailwind-output.css scholarships/*.html assets/scholarship-pages.js sitemap.xml
