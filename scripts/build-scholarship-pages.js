@@ -40,7 +40,7 @@ function pageHtml(p, sch) {
     const url = `https://almajdedu.com/scholarships/${p.slug}`;
     const img = (sch.image || '').replace('w=800', 'w=1200');
     const wa = WA + encodeURIComponent(`مرحباً، أرغب بالتقديم على ${p.short} مع منصة المجد`);
-    const statusData = sch.statusType === 'rolling' ? `data-rolling="1"` : `data-open="${sch.openMonth}" data-close="${sch.closeMonth}"`;
+    const statusData = sch.statusType === 'rolling' ? `data-rolling="${/دوري/.test(sch.deadline || '') ? 'announce' : '1'}"` : `data-open="${sch.openMonth}" data-close="${sch.closeMonth}"`;
     const related = all.filter(x => x.id !== sch.id && data.pages.some(q => q.id === x.id)).slice(0, 3);
     const relatedGuides = Object.entries(data.guideLinks).map(([id, link]) => ({ sch: all.find(x => x.id == id), link })).filter(x => x.sch);
     const relCards = related.map(r => { const q = data.pages.find(z => z.id === r.id); return { title: q.short, flag: q.flag, link: `/scholarships/${q.slug}` }; })
@@ -183,7 +183,7 @@ ${bodyHeader}    <main class="flex-grow">
         // حالة المنحة (مفتوحة/مغلقة) حسب الشهر الحالي
         (function () {
             var el = document.getElementById('sch-status'); if (!el) return;
-            if (el.dataset.rolling) { el.innerHTML = '<i class="fa-solid fa-rotate"></i> متاحة على مدار العام'; return; }
+            if (el.dataset.rolling) { el.innerHTML = el.dataset.rolling === 'announce' ? '<i class="fa-regular fa-bell"></i> الدورات تُعلن دورياً' : '<i class="fa-solid fa-rotate"></i> متاحة على مدار العام'; return; }
             var m = new Date().getMonth() + 1, o = +el.dataset.open, c = +el.dataset.close;
             var open = o <= c ? (m >= o && m <= c) : (m >= o || m <= c);
             el.innerHTML = open ? '<i class="fa-solid fa-circle text-[8px] text-brandGreen-400"></i> التقديم مفتوح الآن' : '<i class="fa-regular fa-clock"></i> التقديم مغلق حالياً';
