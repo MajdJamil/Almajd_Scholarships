@@ -4,6 +4,8 @@ module.exports = {
         "./index.html",
         "./panel.html",
         "./readiness.html",
+        "./privacy.html",
+        "./delete-account.html",
         "./guides/*.html",
         "./scholarships/*.html",
         "./assets/*.js"

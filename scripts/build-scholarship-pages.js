@@ -245,7 +245,7 @@ write('assets/scholarship-pages.js', `// مُولَّد تلقائياً من sc
 // 5) خريطة الموقع
 const today = new Date().toISOString().slice(0, 10);
 const guides = fs.readdirSync(path.join(ROOT, 'guides')).filter(f => f.endsWith('.html')).map(f => '/guides/' + f.replace(/\.html$/, '')).sort();
-const urls = ['/', '/readiness', ...guides, ...generated.map(p => '/scholarships/' + p.slug)];
+const urls = ['/', '/readiness', '/privacy', ...guides, ...generated.map(p => '/scholarships/' + p.slug)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>https://almajdedu.com${u === '/' ? '/' : u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
 console.log(`تم توليد ${generated.length} صفحة منحة، والخريطة فيها ${urls.length} رابط.`);

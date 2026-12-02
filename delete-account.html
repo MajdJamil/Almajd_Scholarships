@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حذف الحساب والبيانات | منصة المجد التعليمية</title>
+    <meta name="description" content="كيف تطلب حذف حسابك وكل بياناتك من منصة المجد التعليمية (الموقع وتطبيق أندرويد).">
+    <link rel="canonical" href="https://almajdedu.com/delete-account">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://www.gstatic.com">
+    <link rel="preconnect" href="https://firestore.googleapis.com">
+
+    <link rel="stylesheet" href="../assets/tailwind-output.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/site-theme.css">
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9004922170438693"
+     crossorigin="anonymous"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#150B33">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="المجد">
+    <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</head>
+<body class="bg-slateLight text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-gold-500 selection:text-navy-900">
+
+    <div class="ticker-wrap py-2 hidden sm:block">
+        <div class="ticker">
+            <span class="ticker-item"><i class="fa-solid fa-bell text-gold-400 ml-2"></i>عاجل: تم قبول الطالب أحمد محمود في المنحة التركية (تخصص هندسة برمجيات)</span>
+            <span class="ticker-item"><i class="fa-solid fa-bell text-gold-400 ml-2"></i>عاجل: قبول الطالبة سارة عبدالله في منحة Stipendium Hungaricum (طب بشري)</span>
+            <span class="ticker-item"><i class="fa-solid fa-bell text-gold-400 ml-2"></i>عاجل: إعلان نتائج منحة إيراسموس موندوس للعام الأكاديمي الجديد</span>
+        </div>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/25 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center gap-3.5 group cursor-pointer">
+                    <picture style="display:contents">
+                        <source srcset="../logo-icon.webp" type="image/webp">
+                        <img src="../logo-icon.png" alt="شعار منصة المجد" width="623" height="581" class="h-11 w-auto group-hover:scale-105 transition-transform duration-300">
+                    </picture>
+                    <span class="text-xl sm:text-2xl font-black text-white tracking-wide block">منصة المجد <span class="text-gold-400">التعليمية</span></span>
+                </a>
+
+                <nav class="hidden xl:flex items-center gap-3 font-semibold text-slate-200 text-xs sm:text-sm">
+                    <a href="/" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">الرئيسية</a>
+                    <a href="/#scholarships" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">دليل المنح</a>
+                    <a href="/#countries" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">أدلة الدول</a>
+                    <a href="/#tools" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">أدوات مخصصة</a>
+                    <a href="/#guides" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">أسرار القبول</a>
+                    <a href="/#faqs" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">الأسئلة الشائعة</a>
+                    <a href="/#contact" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">تواصل معنا</a>
+                </nav>
+
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="/#contact" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 text-navy-900 font-extrabold px-4.5 py-2.5 rounded-xl shadow-lg hover:gold-glow transition-all duration-300 text-sm">
+                        <i class="fa-solid fa-calendar-check ml-1.5"></i>احجز استشارة
+                    </a>
+                </div>
+
+                <button id="menu-btn" class="xl:hidden text-white text-2xl p-2 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden xl:hidden bg-navy-900 border-t border-navy-800 px-6 py-5 space-y-3 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <a href="/" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">الرئيسية</a>
+            <a href="/#scholarships" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">دليل المنح</a>
+            <a href="/#countries" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">أدلة الدول</a>
+            <a href="/#tools" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">أدوات الطلبة المتقدمة</a>
+            <a href="/#guides" class="block text-gold-400 font-bold py-2 w-full text-right">نصائح القبول والدليل الشامل</a>
+            <a href="/#faqs" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">الأسئلة الشائعة</a>
+            <a href="/#contact" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">تواصل معنا</a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <div class="hero-gradient text-white py-14"><div class="max-w-3xl mx-auto px-4"><span class="inline-block text-xs font-bold bg-white/10 border border-gold-500/40 text-gold-400 rounded-full px-4 py-1.5 mb-4">صفحة قانونية</span>
+            <h1 class="text-3xl sm:text-4xl font-black">حذف الحساب والبيانات</h1><p class="text-slate-300 mt-3">منصة المجد التعليمية — الموقع وتطبيق أندرويد «منصة المجد»</p></div></div>
+        <div class="max-w-3xl mx-auto px-4 py-10 space-y-5">
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">كيف تطلب حذف حسابك</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><ol class="list-decimal pr-5 space-y-2"><li>أرسل رسالة إلى <a class="text-gold-700 font-bold" href="mailto:almajd.admissions@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8">almajd.admissions@gmail.com</a> بعنوان <b>«طلب حذف حساب»</b>.</li><li>أرسلها من <b>نفس البريد الإلكتروني المسجّل في حسابك</b> حتى نتأكد أنك صاحب الحساب.</li><li>سنؤكد لك الحذف خلال <b>7 أيام</b> كحد أقصى.</li></ol></div></section>
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">ما الذي يُحذف</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><ul class="list-disc pr-5 space-y-2"><li>حسابك (الاسم والبريد الإلكتروني وكلمة المرور).</li><li>ملفك الأكاديمي (المعدل والدرجة المستهدفة ومستوى اللغة ورقم الهاتف).</li><li>قائمة المنح المفضلة وطلبات الاستشارة المرتبطة بحسابك.</li></ul></div></section>
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">ما الذي قد يبقى</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><p>إحصاءات الزيارات المجهولة والمجمّعة (مثل عدد زيارات الصفحات) لا ترتبط بشخصك ولا يمكن ربطها بحسابك، لذلك تبقى. ولا نحتفظ بأي بيانات شخصية بعد الحذف إلا إذا ألزمنا القانون بذلك.</p></div></section>
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">حذف جزء من بياناتك فقط</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><p>إذا أردت حذف بيانات معينة دون حذف الحساب (مثل رقم الهاتف أو الملف الأكاديمي)، اذكر ذلك في رسالتك إلى almajd.admissions@gmail.com.</p></div></section>
+        </div>
+    </main>
+    <footer class="bg-navy-900 text-white border-t border-gold-500/30 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-slate-800 pb-10">
+                <div class="space-y-4">
+                    <picture style="display:contents">
+                        <source srcset="../logo-full.webp" type="image/webp">
+                        <img src="../logo-full.png" alt="شعار منصة المجد التعليمية" loading="lazy" width="964" height="795" class="h-16 w-auto">
+                    </picture>
+                    <p class="text-slate-300 text-base leading-relaxed">منصة المجد التعليمية تساعد الطلبة في الوصول إلى المنح والقبولات الجامعية، وتجهيز الملفات الأكاديمية باحترافية.</p>
+                </div>
+                <div class="space-y-4 md:text-center">
+                    <h4 class="text-white font-bold text-lg">روابط سريعة</h4>
+                    <div class="flex flex-col gap-2 text-slate-300 text-base md:items-center">
+                        <a href="/#scholarships" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">دليل المنح</a>
+                        <a href="/#countries" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">الدول الدراسية</a>
+                        <a href="/#almadj360" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">نظام المجد 360</a>
+                        <a href="/#calculator" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">حاسبة القبول</a>
+                    </div>
+                </div>
+                <div class="space-y-4 md:items-end md:text-left flex flex-col">
+                    <h4 class="text-white font-bold text-lg">تابعنا وتواصل معنا</h4>
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <a href="https://wa.me/970567892330?text=مرحباً،%20أرغب%20بحجز%20استشارة%20أكاديمية%20مع%20منصة%20المجد" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                        <a href="https://www.instagram.com/almajd.scholarships" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-brands fa-instagram text-lg"></i></a>
+                        <a href="https://t.me/almajdScholarships" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-brands fa-telegram text-lg"></i></a>
+                        <a href="mailto:almajd.admissions@gmail.com" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-solid fa-envelope text-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center space-y-3">
+                <p class="text-white text-base sm:text-lg font-bold">© 2026 منصة المجد التعليمية — جميع الحقوق محفوظة</p>
+                <p class="text-slate-400 text-sm sm:text-base">تأسست بإدارة: م. مجد جميل عبد الهادي</p>
+                <div class="flex items-center justify-center gap-3 text-slate-400 text-sm font-medium pt-2">
+                    <a href="/#privacy" class="hover:text-gold-400 transition-colors">سياسة الخصوصية</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="/#terms" class="hover:text-gold-400 transition-colors">الشروط والأحكام</a>
+                    <span class="text-slate-700">|</span>
+                    <a href="/#contact" class="hover:text-gold-400 transition-colors">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/firebase-init.js"></script>
+    <script src="../assets/article-common.js"></script>
+        <script src="/assets/stats.js"></script>
+</body>
+</html>
