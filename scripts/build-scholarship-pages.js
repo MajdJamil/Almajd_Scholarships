@@ -25,7 +25,7 @@ const tpl = read('guides/romanian-government-scholarship.html');
 const headTpl = tpl.slice(0, tpl.indexOf('<meta charset="UTF-8">'));
 const bodyHeader = tpl.slice(tpl.indexOf('<body'), tpl.indexOf('    <main class="flex-grow">'))
     .replace('border-b-2 border-gold-500 text-gold-400">أسرار القبول', 'border-b-2 border-transparent">أسرار القبول')
-    .replace('href="../index.html#scholarships" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">دليل المنح', 'href="../index.html#scholarships" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-gold-500 text-gold-400">دليل المنح');
+    .replace('href="/#scholarships" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">دليل المنح', 'href="/#scholarships" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-gold-500 text-gold-400">دليل المنح');
 const footer = tpl.slice(tpl.indexOf('    <footer'))
     .replace(/<script>recordArticleView\([^)]*\);<\/script>\n/, '');
 const tailHead = (() => { // ما بعد الوصف من رأس الصفحة: الخطوط والتنسيق والسكربتات (بدون العناوين الخاصة بالمقال)
@@ -71,7 +71,7 @@ function pageHtml(p, sch) {
     ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, image: img, author: { '@type': 'Organization', name: 'منصة المجد التعليمية' }, publisher: { '@type': 'Organization', name: 'منصة المجد التعليمية', logo: { '@type': 'ImageObject', url: 'https://almajdedu.com/logo-full.png' } }, datePublished: '2026-12-01', dateModified: data.updated || '2026-12-01', mainEntityOfPage: url })}
     </script>
     <script type="application/ld+json">
-    ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://almajdedu.com/' }, { '@type': 'ListItem', position: 2, name: 'دليل المنح', item: 'https://almajdedu.com/index.html#scholarships' }, { '@type': 'ListItem', position: 3, name: p.short, item: url }] })}
+    ${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: 'https://almajdedu.com/' }, { '@type': 'ListItem', position: 2, name: 'دليل المنح', item: 'https://almajdedu.com/#scholarships' }, { '@type': 'ListItem', position: 3, name: p.short, item: url }] })}
     </script>
 
 ${tailHead}</head>
@@ -80,9 +80,9 @@ ${bodyHeader}    <main class="flex-grow">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 <nav class="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-semibold mb-6 overflow-x-auto whitespace-nowrap" aria-label="breadcrumb">
-                    <a href="../index.html#home" class="hover:text-gold-700 transition-colors">الرئيسية</a>
+                    <a href="/" class="hover:text-gold-700 transition-colors">الرئيسية</a>
                     <i class="fa-solid fa-chevron-left text-[10px]"></i>
-                    <a href="../index.html#scholarships" class="hover:text-gold-700 transition-colors">دليل المنح</a>
+                    <a href="/#scholarships" class="hover:text-gold-700 transition-colors">دليل المنح</a>
                     <i class="fa-solid fa-chevron-left text-[10px]"></i>
                     <span class="text-navy-900">${esc(p.short)}</span>
                 </nav>
@@ -148,7 +148,7 @@ ${bodyHeader}    <main class="flex-grow">
 
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
                             <button onclick="shareArticle()" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-white border border-slate-200 hover:border-gold-500 text-navy-900 font-bold px-6 py-3 rounded-xl shadow-sm transition-all duration-300"><i class="fa-solid fa-share-nodes"></i> مشاركة المنحة</button>
-                            <a href="../index.html#scholarships" class="w-full sm:w-auto text-center flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition-all duration-300"><i class="fa-solid fa-arrow-right"></i> العودة لدليل المنح</a>
+                            <a href="/#scholarships" class="w-full sm:w-auto text-center flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition-all duration-300"><i class="fa-solid fa-arrow-right"></i> العودة لدليل المنح</a>
                         </div>
                     </div>
 

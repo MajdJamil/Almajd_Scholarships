@@ -70,7 +70,7 @@
     <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-gold-500/25 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <a href="#" onclick="switchView('home')" class="flex items-center gap-3.5 group cursor-pointer">
+                <a href="/" onclick="switchView('home'); return false;" class="flex items-center gap-3.5 group cursor-pointer">
                     <picture style="display:contents">
                         <source srcset="logo-icon.webp" type="image/webp">
                         <img src="logo-icon.png" alt="شعار منصة المجد" width="623" height="581" class="h-11 w-auto group-hover:scale-105 transition-transform duration-300">
@@ -2187,6 +2187,10 @@
     <!-- يُظهر فوراً القسم المطابق لرابط الصفحة (hash) قبل أي رسم للمتصفح، لمنع ومضة ظهور الرئيسية عند فتح الموقع مباشرة على قسم آخر -->
     <script>
         (function() {
+            // رابط نظيف: /index.html أو #home ← /
+            if(location.pathname.slice(-11) === '/index.html' || location.hash === '#home' || location.hash === '#') {
+                history.replaceState(null, '', '/' + (location.hash === '#home' || location.hash === '#' ? '' : location.hash));
+            }
             var hash = window.location.hash.replace('#', '');
             var targetId = 'view-home';
             if(hash && hash !== 'dashboard') {
@@ -3309,7 +3313,7 @@
             if(viewId === 'dashboard') renderDashboard();
 
             if(!options.skipHistory) {
-                history.pushState(null, '', '#' + viewId);
+                history.pushState(null, '', viewId === 'home' ? '/' : '#' + viewId);
             }
         }
 
