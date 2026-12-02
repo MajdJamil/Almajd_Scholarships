@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T10:09:07.954Z",
+ "generatedAt": "2026-12-02T10:19:50.629Z",
  "summary": {
   "total": 45,
   "error": 0,
@@ -260,12 +260,12 @@
    "id": 28,
    "title": "تمويل الدكتوراه الكامل في جامعة هارفارد",
    "url": "/scholarships/harvard-phd-funding",
-   "state": null,
+   "state": "مفتوحة (تغلق 15 ديسمبر 2026)",
    "level": "info",
    "issues": [
     {
      "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+     "text": "تغلق خلال 13 يوم — وقت مناسب لبوست تذكير"
     }
    ]
   },
@@ -273,12 +273,12 @@
    "id": 29,
    "title": "تمويل الدراسات العليا في معهد MIT",
    "url": "/scholarships/mit-graduate-funding",
-   "state": null,
+   "state": "مفتوحة (تغلق 15 ديسمبر 2026)",
    "level": "info",
    "issues": [
     {
      "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+     "text": "تغلق خلال 13 يوم — وقت مناسب لبوست تذكير"
     }
    ]
   },
