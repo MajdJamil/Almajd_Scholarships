@@ -204,6 +204,35 @@
                 </div>
             </div>
 
+            <!-- خريطة المنح الحية (assets/scholarship-map.js + assets/world-map.js) -->
+            <section id="live-map" class="bg-navy-900 text-white py-14 border-t border-gold-500/20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center lg:text-right mb-6">
+                        <h2 class="text-2xl sm:text-4xl font-black flex items-center justify-center lg:justify-start gap-3"><span>🗺️</span> خريطة المنح الحية</h2>
+                        <p class="text-slate-300 mt-2 text-sm sm:text-base">الدول ملوّنة حسب حالة التقديم <b class="text-gold-400">اليوم</b>، وبتتحدث لحالها كل يوم. اضغط على أي دولة لتشوف منحها.</p>
+                    </div>
+                    <div id="map-stats" class="flex flex-wrap justify-center lg:justify-start gap-2 text-sm mb-5"></div>
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 mb-4" role="group" aria-label="تكبير الخريطة">
+                        <button type="button" data-region="world" aria-pressed="true" class="text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-gold-500/40 bg-gold-500 text-navy-900 transition">🌍 العالم</button>
+                        <button type="button" data-region="europe" aria-pressed="false" class="text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-gold-500/40 bg-white/5 transition">أوروبا</button>
+                        <button type="button" data-region="mena" aria-pressed="false" class="text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-gold-500/40 bg-white/5 transition">الشرق الأوسط</button>
+                        <button type="button" data-region="asia" aria-pressed="false" class="text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-gold-500/40 bg-white/5 transition">آسيا وأستراليا</button>
+                        <button type="button" data-region="americas" aria-pressed="false" class="text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-gold-500/40 bg-white/5 transition">أمريكا الشمالية</button>
+                    </div>
+                    <div class="rounded-3xl border border-white/10 bg-[#0d1733] p-2 sm:p-4 shadow-inner">
+                        <div id="map-svg" class="w-full aspect-[2/1]"><div class="h-full flex items-center justify-center text-slate-400 text-sm"><i class="fa-solid fa-spinner fa-spin ml-2"></i> جاري تحميل الخريطة...</div></div>
+                        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-slate-300 mt-3">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#22c55e]"></span> مفتوحة الآن</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span> تفتح قريباً</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8]"></span> متاحة طوال السنة</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f87171]"></span> مغلقة حالياً</span>
+                        </div>
+                    </div>
+                    <div id="map-intl" class="mt-5"></div>
+                    <div id="map-panel" class="mt-6" aria-live="polite"></div>
+                </div>
+            </section>
+
             <section class="hero-gradient text-white py-12 relative overflow-hidden">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <h2 class="text-2xl sm:text-3xl font-black text-white mb-8 text-center lg:text-right flex items-center justify-center lg:justify-start gap-2.5">
@@ -3667,6 +3696,7 @@
                 return { type: 'closed', label: '🔴 مغلقة حالياً', badgeClass: 'bg-red-500/10 text-red-600', extraText: sch.openMonth ? `الدورة القادمة لم تُعلن (تفتح عادة في ${ARABIC_MONTH_NAMES[sch.openMonth]})` : 'الدورة القادمة لم تُعلن بعد' };
             }
             if(sch.statusType === 'rolling') {
+                if(/دوري/.test(sch.deadline || '')) return { type: 'rolling', label: '🔔 الدورات تُعلن دورياً', badgeClass: 'bg-sky-500/10 text-sky-700' };
                 return { type: 'rolling', label: 'متاحة على مدار العام', badgeClass: 'bg-sky-500/10 text-sky-700' };
             }
             const currentMonth = new Date().getMonth() + 1;
@@ -4798,5 +4828,6 @@
         };
     </script>
     <script src="/assets/stats.js"></script>
+    <script src="/assets/scholarship-map.js" defer></script>
 </body>
 </html>
