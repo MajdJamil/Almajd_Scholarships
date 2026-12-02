@@ -75,9 +75,11 @@ async function main() {
         // 1) الرابط الرسمي
         if (!NO_LINKS) {
             const L = links[sch.id];
-            if (!L.ok) add('error', `الرابط الرسمي لا يعمل (${L.status}): ${sch.link}`);
+            const host = u => new URL(u).hostname.replace(/^www\./, '');
+            if (!L.ok && (L.status === 404 || L.status === 'لا يوجد رابط')) add('error', `الرابط الرسمي غير موجود (${L.status}): ${sch.link} — ابحث عن الرابط الجديد`);
+            else if (!L.ok) add('warn', `الرابط الرسمي ما رد على خوادم GitHub (${L.status}): ${sch.link} — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد`);
             else if (L.blocked) add('info', `الموقع الرسمي يمنع الفحص الآلي (${L.status}) — افتحه يدوياً للتأكد`);
-            else if (L.finalUrl && new URL(L.finalUrl).hostname !== new URL(sch.link).hostname) add('warn', `الرابط الرسمي يحوّل لموقع آخر: ${L.finalUrl}`);
+            else if (L.finalUrl && host(L.finalUrl) !== host(sch.link)) add('warn', `الرابط الرسمي يحوّل لموقع آخر: ${L.finalUrl}`);
         }
 
         // 2) التواريخ الدقيقة
