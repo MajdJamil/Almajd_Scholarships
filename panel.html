@@ -131,6 +131,17 @@
             <div id="articles" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
         </section>
 
+        <!-- فحص دقة المنح (تقرير أسبوعي من scripts/check-scholarships.js) -->
+        <section class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h2 class="font-black text-navy-900"><i class="fa-solid fa-list-check text-gold-700 ml-1"></i> فحص دقة المنح</h2>
+                <span id="sch-check-date" class="text-xs text-slate-400"></span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">بيشتغل تلقائياً كل إثنين: بيفحص الروابط الرسمية والمواعيد المنتهية والمعلومات القديمة. الأحمر والأصفر لازم يتراجعوا من المصدر الرسمي.</p>
+            <div id="sch-check-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+            <div id="sch-check-list" class="space-y-2"></div>
+        </section>
+
         <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- حالة الموقع -->
             <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
@@ -299,6 +310,29 @@
             $('articles').innerHTML = res.map(([s, c]) => `<a href="/guides/${s}" target="_blank" class="block bg-slateLight border border-slate-200 rounded-xl p-3 hover:border-gold-500">${barRow(PAGE_NAMES['guides~' + s].replace('مقال: ', ''), '', c, max, 'bg-gold-500')}</a>`).join('');
         }
 
+        async function loadScholarshipCheck() {
+            const sum = document.getElementById('sch-check-summary'), list = document.getElementById('sch-check-list'), dt = document.getElementById('sch-check-date');
+            try {
+                const r = await fetch('/assets/scholarship-check.json?c=' + Date.now(), { cache: 'no-store' });
+                if(!r.ok) throw new Error();
+                const rep = await r.json();
+                const s = rep.summary;
+                dt.textContent = 'آخر فحص: ' + new Date(rep.generatedAt).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) + (s.linksChecked ? '' : ' (بدون فحص الروابط)');
+                const box = (n, label, cls) => `<div class="rounded-2xl p-3 ${cls}"><div class="text-2xl font-black">${n}</div><div class="text-xs font-bold">${label}</div></div>`;
+                sum.innerHTML = box(s.error, '🔴 أخطاء', 'bg-red-50 text-red-700') + box(s.warn, '🟡 تحتاج مراجعة', 'bg-amber-50 text-amber-700') + box(s.info, '🔵 ملاحظات', 'bg-sky-50 text-sky-700') + box(s.ok, '🟢 سليمة', 'bg-emerald-50 text-emerald-700');
+                const icon = { error: '🔴', warn: '🟡', info: '🔵' };
+                const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+                const rows = rep.items.filter(i => i.level !== 'ok');
+                list.innerHTML = rows.map(it => `<details class="border border-slate-200 rounded-xl p-3" ${it.level === 'error' || it.level === 'warn' ? 'open' : ''}>
+                    <summary class="cursor-pointer font-bold text-sm text-navy-900">${icon[it.level]} ${esc(it.title)} ${it.state ? `<span class="text-xs text-slate-400 font-semibold">— ${esc(it.state)}</span>` : ''}</summary>
+                    <ul class="mt-2 space-y-1 text-xs text-slate-600">${it.issues.map(i => `<li>${icon[i.level]} ${esc(i.text)}</li>`).join('')}</ul>
+                    <a href="${esc(it.url)}" target="_blank" class="inline-block mt-2 text-xs font-bold text-gold-700">افتح الصفحة ←</a>
+                </details>`).join('') || '<p class="text-sm text-emerald-700 font-bold">كل المنح سليمة 🎉</p>';
+            } catch(e) {
+                sum.innerHTML = ''; list.innerHTML = '<p class="text-sm text-slate-500">لسا ما في تقرير. شغّل «Check scholarships data» من تبويب Actions على GitHub.</p>';
+            }
+        }
+
         async function runChecks() {
             const box = $('checks');
             box.innerHTML = '<p class="text-sm text-slate-400 font-bold">جاري الفحص...</p>';
@@ -361,7 +395,7 @@
             // أي جهاز يفتح منه المدير اللوحة لا تُحسب زياراته في الإحصائيات
             try { localStorage.setItem('almajd_owner_device', '1'); } catch(e) {}
             if(!loaded) {
-                loaded = true; render(); loadArticles(); runChecks();
+                loaded = true; render(); loadArticles(); runChecks(); loadScholarshipCheck();
                 // تحديث تلقائي كل دقيقة (فقط والصفحة ظاهرة)
                 setInterval(async () => { if(!document.hidden) { await refreshToday(); render(); stamp(); } }, 60000);
                 stamp();

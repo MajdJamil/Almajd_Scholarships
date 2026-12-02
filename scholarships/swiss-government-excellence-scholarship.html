@@ -121,7 +121,7 @@
                     <div class="relative p-6 sm:p-10 pt-24 sm:pt-32 space-y-4 text-white">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-full">🇨🇭 سويسرا</span>
-                            <span id="sch-status" data-open="8" data-close="12" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/15"></span>
+                            <span id="sch-status" data-id="32" data-open-month="8" data-open="8" data-close="12" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/15"></span>
                         </div>
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">المنح الحكومية السويسرية للتميز (ESKAS): الدليل الكامل</h1>
                         <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-3xl">دليل المنح الحكومية السويسرية للتميز للدكتوراه والأبحاث وما بعد الدكتوراه: 2,450 فرنك شهرياً، التأمين الصحي، شرط المشرف السويسري، والمواعيد حسب السفارة.</p>
@@ -227,14 +227,24 @@
         </article>
     </main>
 
+    <script src="/assets/scholarship-pages.js"></script>
     <script>
-        // حالة المنحة (مفتوحة/مغلقة) حسب الشهر الحالي
+        // حالة المنحة: بالتواريخ الدقيقة إن وُجدت (data/scholarship-dates.json)، وإلا حسب الأشهر
         (function () {
             var el = document.getElementById('sch-status'); if (!el) return;
+            var GREEN = '<i class="fa-solid fa-circle text-[8px] text-brandGreen-400"></i> ', CLOCK = '<i class="fa-regular fa-clock"></i> ';
+            var ds = window.almajdDateStatus ? window.almajdDateStatus(el.dataset.id) : null;
+            if (ds) {
+                var f = window.almajdFormatDate, txt;
+                if (ds.type === 'open') txt = GREEN + (ds.daysLeft === 0 ? 'آخر يوم للتقديم اليوم!' : 'التقديم مفتوح — يغلق ' + f(ds.close) + ' (باقي ' + window.almajdDays(ds.daysLeft) + ')');
+                else if (ds.type === 'upcoming') txt = CLOCK + 'مغلق حالياً — يفتح ' + f(ds.open);
+                else txt = CLOCK + 'مغلق حالياً — الدورة القادمة لم تُعلن بعد';
+                el.innerHTML = txt; el.className += ds.type === 'open' ? ' text-brandGreen-100' : ' text-slate-200'; return;
+            }
             if (el.dataset.rolling) { el.innerHTML = el.dataset.rolling === 'announce' ? '<i class="fa-regular fa-bell"></i> الدورات تُعلن دورياً' : '<i class="fa-solid fa-rotate"></i> متاحة على مدار العام'; return; }
             var m = new Date().getMonth() + 1, o = +el.dataset.open, c = +el.dataset.close;
             var open = o <= c ? (m >= o && m <= c) : (m >= o || m <= c);
-            el.innerHTML = open ? '<i class="fa-solid fa-circle text-[8px] text-brandGreen-400"></i> التقديم مفتوح الآن' : '<i class="fa-regular fa-clock"></i> التقديم مغلق حالياً';
+            el.innerHTML = open ? GREEN + 'التقديم مفتوح الآن' : CLOCK + 'التقديم مغلق حالياً';
             el.className += open ? ' text-brandGreen-100' : ' text-slate-200';
         })();
     </script>

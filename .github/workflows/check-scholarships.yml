@@ -1,0 +1,32 @@
+name: Check scholarships data
+
+# فحص أسبوعي لدقة بيانات المنح (روابط رسمية، مواعيد منتهية، معلومات قديمة)
+# التقرير بيظهر بلوحة التحكم (/panel) وبملف reports/scholarship-check.md
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # كل إثنين 08:17 بتوقيت فلسطين تقريباً
+  workflow_dispatch:        # تشغيل يدوي من تبويب Actions
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check all scholarships
+        run: node scripts/check-scholarships.js
+
+      - name: Save report
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: weekly scholarships check report [automated]"
+          file_pattern: assets/scholarship-check.json reports/scholarship-check.md

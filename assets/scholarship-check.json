@@ -1,0 +1,533 @@
+{
+ "generatedAt": "2026-12-02T10:09:07.954Z",
+ "summary": {
+  "total": 45,
+  "error": 0,
+  "warn": 1,
+  "info": 31,
+  "ok": 13,
+  "linksChecked": false
+ },
+ "items": [
+  {
+   "id": 38,
+   "title": "المنح الدولية بجامعة قطر",
+   "url": "/scholarships/qatar-university-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "warn",
+   "issues": [
+    {
+     "level": "warn",
+     "text": "الدورة الجديدة تفتح عادة في ديسمبر 2026 — تحقق من الموقع الرسمي وأضف مواعيدها"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "title": "المنحة التركية الرسمية (Türkiye Scholarships)",
+   "url": "/guides/turkiye-burslari",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "title": "منحة الحكومة الهنغارية (Stipendium Hungaricum)",
+   "url": "/scholarships/stipendium-hungaricum",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "منحة تشيفنينغ البريطانية (Chevening Scholarships)",
+   "url": "/scholarships/chevening-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 6 أكتوبر 2026، والدورة القادمة متوقعة حوالي أغسطس 2027"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "منح إراسموس موندوس الأوروبية (Erasmus Mundus)",
+   "url": "/scholarships/erasmus-mundus",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "منحة الحكومة الألمانية DAAD",
+   "url": "/scholarships/daad-germany-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "منحة الحكومة الرومانية",
+   "url": "/guides/romanian-government-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "منحة البنك الإسلامي للتنمية (IsDB)",
+   "url": "/scholarships/islamic-development-bank-isdb-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "title": "منحة رودس العالمية (Rhodes Scholarship - Oxford)",
+   "url": "/scholarships/rhodes-scholarship-oxford",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 27 أغسطس 2026، والدورة القادمة متوقعة حوالي يونيو 2027"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "title": "منح أستراليا الدولية (Australia Awards)",
+   "url": "/scholarships/australia-awards-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 30 أبريل 2026، والدورة القادمة متوقعة حوالي فبراير 2027"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "title": "برنامج فولبرايت الأمريكي (Fulbright)",
+   "url": "/scholarships/fulbright-foreign-student-program",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "title": "منحة شوارزمان للقيادة (Schwarzman)",
+   "url": "/scholarships/schwarzman-scholars",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "title": "منحة نايت هينيسي لجامعة ستانفورد",
+   "url": "/scholarships/knight-hennessy-scholars-stanford",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 6 أكتوبر 2026، والدورة القادمة متوقعة حوالي يونيو 2027"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "منحة الحكومة الصينية الرسمية (CSC)",
+   "url": "/scholarships/chinese-government-scholarship-csc",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "title": "منحة الحكومة اليابانية (MEXT)",
+   "url": "/scholarships/mext-japan-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "title": "منحة الحكومة الكورية الجنوبية (GKS)",
+   "url": "/scholarships/global-korea-scholarship-gks",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "title": "منحة حكومة نيوزيلندا (Manaaki)",
+   "url": "/scholarships/manaaki-new-zealand-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 10 أبريل 2026، والدورة القادمة متوقعة حوالي مارس 2027"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "title": "منحة الدكتوراه الكندية CGRS D (بديلة فانييه)",
+   "url": "/scholarships/vanier-canada-cgrs-doctoral",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "title": "منحة جامعة بروناي دار السلام (UBD)",
+   "url": "/scholarships/brunei-darussalam-government-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "title": "تمويل الدكتوراه الكامل في جامعة هارفارد",
+   "url": "/scholarships/harvard-phd-funding",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "title": "تمويل الدراسات العليا في معهد MIT",
+   "url": "/scholarships/mit-graduate-funding",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "title": "منح الكومنولث البريطانية (Commonwealth Scholarships)",
+   "url": "/scholarships/commonwealth-scholarships",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 20 أكتوبر 2026، والدورة القادمة متوقعة حوالي سبتمبر 2027"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "title": "المنح الحكومية السويسرية للتميز (Swiss Government Excellence Scholarships)",
+   "url": "/scholarships/swiss-government-excellence-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "title": "منحة مؤسسة الآغا خان الدولية (AKF International Scholarship Programme)",
+   "url": "/scholarships/aga-khan-foundation-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 31 مارس 2026، والدورة القادمة متوقعة حوالي يناير 2027"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "title": "المنح الحكومية الإيطالية (MAECI)",
+   "url": "/scholarships/italian-government-scholarship-maeci",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "title": "منحة ماليزيا الدولية (Malaysia International Scholarship - MIS)",
+   "url": "/scholarships/malaysia-international-scholarship-mis",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 3 أبريل 2026، والدورة القادمة متوقعة حوالي مارس 2027"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "title": "جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
+   "url": "/scholarships/mbzuai-scholarship",
+   "state": "مفتوحة (تغلق 15 ديسمبر 2026)",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "تغلق خلال 13 يوم — وقت مناسب لبوست تذكير"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "title": "منح جامعة الأزهر للطلبة الوافدين",
+   "url": "/scholarships/al-azhar-scholarship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "title": "المساعدات المالية بالجامعة الأمريكية في بيروت (AUB)",
+   "url": "/scholarships/aub-financial-aid",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "title": "زمالة روتاري للسلام (Rotary Peace Fellowship)",
+   "url": "/scholarships/rotary-peace-fellowship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 15 مايو 2026، والدورة القادمة متوقعة حوالي فبراير 2027"
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "title": "زمالة المستشار الألماني (German Chancellor Fellowship - Humboldt)",
+   "url": "/scholarships/german-chancellor-fellowship",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "title": "أولمبياد الأبواب المفتوحة الروسي (Open Doors: Russian Scholarship Project)",
+   "url": "/scholarships/open-doors-russian-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "مغلقة منذ 1 نوفمبر 2026، والدورة القادمة متوقعة حوالي أغسطس 2027"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "منحة غيتس كامبريدج (Gates Cambridge)",
+   "url": "/scholarships/gates-cambridge-scholarship",
+   "state": "مفتوحة (تغلق 6 يناير 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 10,
+   "title": "منحة سنغافورة الدولية للبحوث (SINGA)",
+   "url": "/scholarships/singa-singapore-scholarship",
+   "state": "مفتوحة (تغلق 1 يونيو 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 12,
+   "title": "منحة إيفل الفرنسية للتميز (Eiffel)",
+   "url": "/scholarships/eiffel-excellence-scholarship-france",
+   "state": "مفتوحة (تغلق 6 يناير 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 13,
+   "title": "منحة المعهد السويدي للمهنيين (SI Scholarship)",
+   "url": "/scholarships/swedish-institute-scholarship-global-professionals",
+   "state": "مفتوحة (تغلق 15 يناير 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 15,
+   "title": "منحة جامعة كاوست السعودية (KAUST)",
+   "url": "/scholarships/kaust-fellowship",
+   "state": "مفتوحة (تغلق 3 يناير 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 16,
+   "title": "منحة جامعة خليفة",
+   "url": "/scholarships/khalifa-university-scholarship",
+   "state": null,
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 17,
+   "title": "منحة جامعة حمد بن خليفة (HBKU)",
+   "url": "/scholarships/hbku-scholarship-qatar",
+   "state": "مفتوحة (تغلق 1 فبراير 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 23,
+   "title": "منحة تايوان الدولية (Taiwan ICDF)",
+   "url": "/scholarships/taiwan-icdf-scholarship",
+   "state": "مفتوحة (تغلق 15 مارس 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 27,
+   "title": "منحة جامعة مالايا الماليزية (UM)",
+   "url": "/scholarships/universiti-malaya-scholarship",
+   "state": null,
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 30,
+   "title": "برنامج الفاخورة (Al Fakhoora - Education Above All)",
+   "url": "/scholarships/al-fakhoora-scholarship",
+   "state": null,
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 37,
+   "title": "منح جامعة زايد",
+   "url": "/scholarships/zayed-university-scholarship",
+   "state": null,
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 42,
+   "title": "منحة هولندا (Holland Scholarship)",
+   "url": "/scholarships/nl-scholarship-holland",
+   "state": "مفتوحة (تغلق 1 مايو 2027)",
+   "level": "ok",
+   "issues": []
+  },
+  {
+   "id": 44,
+   "title": "منحة اليابان والبنك الدولي المشتركة (JJWBGSP)",
+   "url": "/scholarships/joint-japan-world-bank-scholarship",
+   "state": "تفتح 18 يناير 2027",
+   "level": "ok",
+   "issues": []
+  }
+ ]
+}

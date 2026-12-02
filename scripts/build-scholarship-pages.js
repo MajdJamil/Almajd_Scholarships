@@ -19,6 +19,7 @@ function loadScholarships() {
 }
 const all = loadScholarships();
 const data = JSON.parse(read('data/scholarship-pages.json'));
+const dates = fs.existsSync(path.join(ROOT, 'data/scholarship-dates.json')) ? JSON.parse(read('data/scholarship-dates.json')).cycles || {} : {};
 
 // 2) قالب الهيدر والفوتر من صفحة مقال موجودة
 const tpl = read('guides/romanian-government-scholarship.html');
@@ -93,7 +94,7 @@ ${bodyHeader}    <main class="flex-grow">
                     <div class="relative p-6 sm:p-10 pt-24 sm:pt-32 space-y-4 text-white">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur text-white text-xs font-bold px-3 py-1.5 rounded-full">${p.flag} ${esc(p.country)}</span>
-                            <span id="sch-status" ${statusData} class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/15"></span>
+                            <span id="sch-status" data-id="${sch.id}" data-open-month="${sch.openMonth || ''}" ${statusData} class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-white/15"></span>
                         </div>
                         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">${esc(p.title)}</h1>
                         <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-3xl">${esc(p.description)}</p>
@@ -179,14 +180,24 @@ ${bodyHeader}    <main class="flex-grow">
         </article>
     </main>
 
+    <script src="/assets/scholarship-pages.js"></script>
     <script>
-        // حالة المنحة (مفتوحة/مغلقة) حسب الشهر الحالي
+        // حالة المنحة: بالتواريخ الدقيقة إن وُجدت (data/scholarship-dates.json)، وإلا حسب الأشهر
         (function () {
             var el = document.getElementById('sch-status'); if (!el) return;
+            var GREEN = '<i class="fa-solid fa-circle text-[8px] text-brandGreen-400"></i> ', CLOCK = '<i class="fa-regular fa-clock"></i> ';
+            var ds = window.almajdDateStatus ? window.almajdDateStatus(el.dataset.id) : null;
+            if (ds) {
+                var f = window.almajdFormatDate, txt;
+                if (ds.type === 'open') txt = GREEN + (ds.daysLeft === 0 ? 'آخر يوم للتقديم اليوم!' : 'التقديم مفتوح — يغلق ' + f(ds.close) + ' (باقي ' + window.almajdDays(ds.daysLeft) + ')');
+                else if (ds.type === 'upcoming') txt = CLOCK + 'مغلق حالياً — يفتح ' + f(ds.open);
+                else txt = CLOCK + 'مغلق حالياً — الدورة القادمة لم تُعلن بعد';
+                el.innerHTML = txt; el.className += ds.type === 'open' ? ' text-brandGreen-100' : ' text-slate-200'; return;
+            }
             if (el.dataset.rolling) { el.innerHTML = el.dataset.rolling === 'announce' ? '<i class="fa-regular fa-bell"></i> الدورات تُعلن دورياً' : '<i class="fa-solid fa-rotate"></i> متاحة على مدار العام'; return; }
             var m = new Date().getMonth() + 1, o = +el.dataset.open, c = +el.dataset.close;
             var open = o <= c ? (m >= o && m <= c) : (m >= o || m <= c);
-            el.innerHTML = open ? '<i class="fa-solid fa-circle text-[8px] text-brandGreen-400"></i> التقديم مفتوح الآن' : '<i class="fa-regular fa-clock"></i> التقديم مغلق حالياً';
+            el.innerHTML = open ? GREEN + 'التقديم مفتوح الآن' : CLOCK + 'التقديم مغلق حالياً';
             el.className += open ? ' text-brandGreen-100' : ' text-slate-200';
         })();
     </script>
@@ -206,7 +217,30 @@ for (const p of data.pages) {
 const map = {}; const titles = {};
 for (const [id, link] of Object.entries(data.guideLinks)) map[id] = link;
 for (const p of generated) { map[p.id] = `/scholarships/${p.slug}`; titles['scholarships~' + p.slug] = 'منحة: ' + p.short; }
-write('assets/scholarship-pages.js', `// مُولَّد تلقائياً من scripts/build-scholarship-pages.js — لا تعدّله يدوياً\nwindow.SCHOLARSHIP_PAGES = ${JSON.stringify(map)};\nwindow.SCHOLARSHIP_PAGE_TITLES = ${JSON.stringify(titles)};\n`);
+const STATUS_JS = `
+// حالة المنحة بالتواريخ الدقيقة. ترجع null إذا ما في تواريخ (أو صارت قديمة جداً) فيرجع الموقع لحساب الأشهر.
+window.almajdDateStatus = function (id, now) {
+    var cs = window.SCHOLARSHIP_DATES[id]; if (!cs || !cs.length) return null;
+    now = now || new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), DAY = 864e5, up = null, last = null;
+    function d(s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); }
+    for (var i = 0; i < cs.length; i++) {
+        var o = d(cs[i].open), c = d(cs[i].close);
+        if (today >= o && today <= c) return { type: 'open', open: o, close: c, daysLeft: Math.round((c - today) / DAY), label: cs[i].label };
+        if (o > today && (!up || o < up.open)) up = { type: 'upcoming', open: o, close: c, daysToOpen: Math.round((o - today) / DAY), label: cs[i].label };
+        if (c < today && (!last || c > last)) last = c;
+    }
+    if (up) return up;
+    if (last && (today - last) / DAY < 330) return { type: 'ended', lastClose: last };
+    return null;
+};
+window.almajdFormatDate = function (dt) {
+    var M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+    return dt.getDate() + ' ' + M[dt.getMonth()] + ' ' + dt.getFullYear();
+};
+window.almajdDays = function (n) { return n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : (n >= 3 && n <= 10 ? n + ' أيام' : n + ' يوماً'); };
+`;
+write('assets/scholarship-pages.js', `// مُولَّد تلقائياً من scripts/build-scholarship-pages.js — لا تعدّله يدوياً\nwindow.SCHOLARSHIP_PAGES = ${JSON.stringify(map)};\nwindow.SCHOLARSHIP_PAGE_TITLES = ${JSON.stringify(titles)};\nwindow.SCHOLARSHIP_DATES = ${JSON.stringify(dates)};\n${STATUS_JS}`);
 
 // 5) خريطة الموقع
 const today = new Date().toISOString().slice(0, 10);
