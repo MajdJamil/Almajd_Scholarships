@@ -228,8 +228,10 @@
 
         // التحديث التلقائي: نقرأ وثائق اليوم بس (بدل كل الـ90 يوم) لتوفير القراءات
         async function refreshToday() {
-            if(!cache) return loadStats();
             const today = dayStr(new Date());
+            // يوم جديد بعد منتصف الليل؟ نعيد التحميل الكامل حتى تكتمل أرقام أمس
+            if(!cache || (refreshToday.day && refreshToday.day !== today)) { refreshToday.day = today; cache = null; return loadStats(); }
+            refreshToday.day = today;
             const snap = await db.collection('siteStats').where('date', '==', today).get();
             cache = cache.filter(d => d.date !== today).concat(snap.docs.map(d => d.data()));
         }
