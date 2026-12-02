@@ -1,24 +1,109 @@
 {
- "generatedAt": "2026-12-02T10:19:50.629Z",
+ "generatedAt": "2026-12-02T10:37:52.603Z",
  "summary": {
   "total": 45,
-  "error": 0,
+  "error": 5,
   "warn": 1,
-  "info": 31,
-  "ok": 13,
-  "linksChecked": false
+  "info": 27,
+  "ok": 12,
+  "linksChecked": true
  },
  "items": [
+  {
+   "id": 6,
+   "title": "منحة الحكومة الرومانية",
+   "url": "/guides/romanian-government-scholarship",
+   "state": null,
+   "level": "error",
+   "issues": [
+    {
+     "level": "error",
+     "text": "الرابط الرسمي لا يعمل (تعذّر الاتصال): https://www.mae.ro/en/node/10251"
+    },
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "title": "منحة غيتس كامبريدج (Gates Cambridge)",
+   "url": "/scholarships/gates-cambridge-scholarship",
+   "state": "مفتوحة (تغلق 6 يناير 2027)",
+   "level": "error",
+   "issues": [
+    {
+     "level": "error",
+     "text": "الرابط الرسمي لا يعمل (410): https://www.gatescambridge.org"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "title": "منحة الحكومة الصينية الرسمية (CSC)",
+   "url": "/scholarships/chinese-government-scholarship-csc",
+   "state": null,
+   "level": "error",
+   "issues": [
+    {
+     "level": "error",
+     "text": "الرابط الرسمي لا يعمل (412): https://www.campuschina.org"
+    },
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
   {
    "id": 38,
    "title": "المنح الدولية بجامعة قطر",
    "url": "/scholarships/qatar-university-scholarship",
    "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "error",
+   "issues": [
+    {
+     "level": "error",
+     "text": "الرابط الرسمي لا يعمل (تعذّر الاتصال): https://www.qu.edu.qa"
+    },
+    {
+     "level": "warn",
+     "text": "الدورة الجديدة تفتح عادة في ديسمبر 2026 — تحقق من الموقع الرسمي وأضف مواعيدها"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "title": "منح جامعة الأزهر للطلبة الوافدين",
+   "url": "/scholarships/al-azhar-scholarship",
+   "state": null,
+   "level": "error",
+   "issues": [
+    {
+     "level": "error",
+     "text": "الرابط الرسمي لا يعمل (502): https://international.azu.edu.eg/"
+    },
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "title": "منحة جامعة بروناي دار السلام (UBD)",
+   "url": "/scholarships/brunei-darussalam-government-scholarship",
+   "state": null,
    "level": "warn",
    "issues": [
     {
      "level": "warn",
-     "text": "الدورة الجديدة تفتح عادة في ديسمبر 2026 — تحقق من الموقع الرسمي وأضف مواعيدها"
+     "text": "الرابط الرسمي يحوّل لموقع آخر: https://ubd.edu.bn/"
+    },
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
     }
    ]
   },
@@ -83,17 +168,8 @@
    "issues": [
     {
      "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
-    }
-   ]
-  },
-  {
-   "id": 6,
-   "title": "منحة الحكومة الرومانية",
-   "url": "/guides/romanian-government-scholarship",
-   "state": null,
-   "level": "info",
-   "issues": [
+     "text": "الموقع الرسمي يمنع الفحص الآلي (403) — افتحه يدوياً للتأكد"
+    },
     {
      "level": "info",
      "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
@@ -179,19 +255,6 @@
    ]
   },
   {
-   "id": 20,
-   "title": "منحة الحكومة الصينية الرسمية (CSC)",
-   "url": "/scholarships/chinese-government-scholarship-csc",
-   "state": null,
-   "level": "info",
-   "issues": [
-    {
-     "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
-    }
-   ]
-  },
-  {
    "id": 21,
    "title": "منحة الحكومة اليابانية (MEXT)",
    "url": "/scholarships/mext-japan-scholarship",
@@ -234,19 +297,6 @@
    "id": 25,
    "title": "منحة الدكتوراه الكندية CGRS D (بديلة فانييه)",
    "url": "/scholarships/vanier-canada-cgrs-doctoral",
-   "state": null,
-   "level": "info",
-   "issues": [
-    {
-     "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
-    }
-   ]
-  },
-  {
-   "id": 26,
-   "title": "منحة جامعة بروناي دار السلام (UBD)",
-   "url": "/scholarships/brunei-darussalam-government-scholarship",
    "state": null,
    "level": "info",
    "issues": [
@@ -356,20 +406,11 @@
    "issues": [
     {
      "level": "info",
-     "text": "تغلق خلال 13 يوم — وقت مناسب لبوست تذكير"
-    }
-   ]
-  },
-  {
-   "id": 39,
-   "title": "منح جامعة الأزهر للطلبة الوافدين",
-   "url": "/scholarships/al-azhar-scholarship",
-   "state": null,
-   "level": "info",
-   "issues": [
+     "text": "الموقع الرسمي يمنع الفحص الآلي (403) — افتحه يدوياً للتأكد"
+    },
     {
      "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+     "text": "تغلق خلال 13 يوم — وقت مناسب لبوست تذكير"
     }
    ]
   },
@@ -393,6 +434,10 @@
    "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
    "level": "info",
    "issues": [
+    {
+     "level": "info",
+     "text": "الموقع الرسمي يمنع الفحص الآلي (429) — افتحه يدوياً للتأكد"
+    },
     {
      "level": "info",
      "text": "مغلقة منذ 15 مايو 2026، والدورة القادمة متوقعة حوالي فبراير 2027"
@@ -424,14 +469,6 @@
      "text": "مغلقة منذ 1 نوفمبر 2026، والدورة القادمة متوقعة حوالي أغسطس 2027"
     }
    ]
-  },
-  {
-   "id": 8,
-   "title": "منحة غيتس كامبريدج (Gates Cambridge)",
-   "url": "/scholarships/gates-cambridge-scholarship",
-   "state": "مفتوحة (تغلق 6 يناير 2027)",
-   "level": "ok",
-   "issues": []
   },
   {
    "id": 10,
