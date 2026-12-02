@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.almajdedu.app",
+        "sha256_cert_fingerprints": ["54:EE:13:4E:69:28:BC:2A:86:C0:2F:E0:37:92:9E:EC:27:63:7F:C4:EE:E2:95:51:F2:7C:2B:9C:C6:EE:92:4F"]
+      }
+    }]
