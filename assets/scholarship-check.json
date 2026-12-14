@@ -1,31 +1,14 @@
 {
- "generatedAt": "2026-12-07T17:04:06.485Z",
+ "generatedAt": "2026-12-14T22:45:00.313Z",
  "summary": {
   "total": 45,
   "error": 0,
-  "warn": 6,
+  "warn": 7,
   "info": 27,
-  "ok": 12,
+  "ok": 11,
   "linksChecked": true
  },
  "items": [
-  {
-   "id": 5,
-   "title": "منحة الحكومة الألمانية DAAD",
-   "url": "/scholarships/daad-germany-scholarship",
-   "state": null,
-   "level": "warn",
-   "issues": [
-    {
-     "level": "warn",
-     "text": "الرابط الرسمي ما رد على خوادم GitHub (تعذّر الاتصال): https://www.daad.de/en/ — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد"
-    },
-    {
-     "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
-    }
-   ]
-  },
   {
    "id": 6,
    "title": "منحة الحكومة الرومانية",
@@ -57,6 +40,19 @@
    ]
   },
   {
+   "id": 12,
+   "title": "منحة إيفل الفرنسية للتميز (Eiffel)",
+   "url": "/scholarships/eiffel-excellence-scholarship-france",
+   "state": "مفتوحة (تغلق 6 يناير 2027)",
+   "level": "warn",
+   "issues": [
+    {
+     "level": "warn",
+     "text": "الرابط الرسمي ما رد على خوادم GitHub (503): https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد"
+    }
+   ]
+  },
+  {
    "id": 20,
    "title": "منحة الحكومة الصينية الرسمية (CSC)",
    "url": "/scholarships/chinese-government-scholarship-csc",
@@ -74,16 +70,25 @@
    ]
   },
   {
+   "id": 33,
+   "title": "منحة مؤسسة الآغا خان الدولية (AKF International Scholarship Programme)",
+   "url": "/scholarships/aga-khan-foundation-scholarship",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
+   "level": "warn",
+   "issues": [
+    {
+     "level": "warn",
+     "text": "الدورة الجديدة تفتح عادة في يناير 2027 — تحقق من الموقع الرسمي وأضف مواعيدها"
+    }
+   ]
+  },
+  {
    "id": 38,
    "title": "المنح الدولية بجامعة قطر",
    "url": "/scholarships/qatar-university-scholarship",
    "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
    "level": "warn",
    "issues": [
-    {
-     "level": "warn",
-     "text": "الرابط الرسمي ما رد على خوادم GitHub (تعذّر الاتصال): https://www.qu.edu.qa — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد"
-    },
     {
      "level": "warn",
      "text": "الدورة الجديدة تفتح عادة في ديسمبر 2026 — تحقق من الموقع الرسمي وأضف مواعيدها"
@@ -150,6 +155,19 @@
    "id": 4,
    "title": "منح إراسموس موندوس الأوروبية (Erasmus Mundus)",
    "url": "/scholarships/erasmus-mundus",
+   "state": null,
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "منحة الحكومة الألمانية DAAD",
+   "url": "/scholarships/daad-germany-scholarship",
    "state": null,
    "level": "info",
    "issues": [
@@ -311,7 +329,7 @@
    "issues": [
     {
      "level": "info",
-     "text": "تغلق خلال 8 يوم — وقت مناسب لبوست تذكير"
+     "text": "تغلق خلال 1 يوم — وقت مناسب لبوست تذكير"
     }
    ]
   },
@@ -324,7 +342,7 @@
    "issues": [
     {
      "level": "info",
-     "text": "تغلق خلال 8 يوم — وقت مناسب لبوست تذكير"
+     "text": "تغلق خلال 1 يوم — وقت مناسب لبوست تذكير"
     }
    ]
   },
@@ -355,19 +373,6 @@
    ]
   },
   {
-   "id": 33,
-   "title": "منحة مؤسسة الآغا خان الدولية (AKF International Scholarship Programme)",
-   "url": "/scholarships/aga-khan-foundation-scholarship",
-   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
-   "level": "info",
-   "issues": [
-    {
-     "level": "info",
-     "text": "مغلقة منذ 31 مارس 2026، والدورة القادمة متوقعة حوالي يناير 2027"
-    }
-   ]
-  },
-  {
    "id": 34,
    "title": "المنح الحكومية الإيطالية (MAECI)",
    "url": "/scholarships/italian-government-scholarship-maeci",
@@ -389,10 +394,6 @@
    "issues": [
     {
      "level": "info",
-     "text": "الموقع الرسمي يمنع الفحص الآلي (403) — افتحه يدوياً للتأكد"
-    },
-    {
-     "level": "info",
      "text": "مغلقة منذ 3 أبريل 2026، والدورة القادمة متوقعة حوالي مارس 2027"
     }
    ]
@@ -410,7 +411,7 @@
     },
     {
      "level": "info",
-     "text": "تغلق خلال 8 يوم — وقت مناسب لبوست تذكير"
+     "text": "تغلق خلال 1 يوم — وقت مناسب لبوست تذكير"
     }
    ]
   },
@@ -475,14 +476,6 @@
    "title": "منحة سنغافورة الدولية للبحوث (SINGA)",
    "url": "/scholarships/singa-singapore-scholarship",
    "state": "مفتوحة (تغلق 1 يونيو 2027)",
-   "level": "ok",
-   "issues": []
-  },
-  {
-   "id": 12,
-   "title": "منحة إيفل الفرنسية للتميز (Eiffel)",
-   "url": "/scholarships/eiffel-excellence-scholarship-france",
-   "state": "مفتوحة (تغلق 6 يناير 2027)",
    "level": "ok",
    "issues": []
   },
