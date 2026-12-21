@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-14T22:45:00.313Z",
+ "generatedAt": "2026-12-21T13:02:02.590Z",
  "summary": {
   "total": 45,
   "error": 0,
@@ -40,19 +40,6 @@
    ]
   },
   {
-   "id": 12,
-   "title": "منحة إيفل الفرنسية للتميز (Eiffel)",
-   "url": "/scholarships/eiffel-excellence-scholarship-france",
-   "state": "مفتوحة (تغلق 6 يناير 2027)",
-   "level": "warn",
-   "issues": [
-    {
-     "level": "warn",
-     "text": "الرابط الرسمي ما رد على خوادم GitHub (503): https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد"
-    }
-   ]
-  },
-  {
    "id": 20,
    "title": "منحة الحكومة الصينية الرسمية (CSC)",
    "url": "/scholarships/chinese-government-scholarship-csc",
@@ -62,6 +49,23 @@
     {
      "level": "warn",
      "text": "الرابط الرسمي ما رد على خوادم GitHub (412): https://www.campuschina.org — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد"
+    },
+    {
+     "level": "info",
+     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "title": "منحة الحكومة الكورية الجنوبية (GKS)",
+   "url": "/scholarships/global-korea-scholarship-gks",
+   "state": null,
+   "level": "warn",
+   "issues": [
+    {
+     "level": "warn",
+     "text": "الرابط الرسمي ما رد على خوادم GitHub (تعذّر الاتصال): https://www.studyinkorea.go.kr — كثير من المواقع الحكومية بتحجب الفحص الآلي أو بتكون مضغوطة؛ افتحه من متصفحك للتأكد"
     },
     {
      "level": "info",
@@ -173,6 +177,10 @@
    "issues": [
     {
      "level": "info",
+     "text": "الموقع الرسمي يمنع الفحص الآلي (403) — افتحه يدوياً للتأكد"
+    },
+    {
+     "level": "info",
      "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
     }
    ]
@@ -230,6 +238,19 @@
    ]
   },
   {
+   "id": 15,
+   "title": "منحة جامعة كاوست السعودية (KAUST)",
+   "url": "/scholarships/kaust-fellowship",
+   "state": "مفتوحة (تغلق 3 يناير 2027)",
+   "level": "info",
+   "issues": [
+    {
+     "level": "info",
+     "text": "تغلق خلال 13 يوم — وقت مناسب لبوست تذكير"
+    }
+   ]
+  },
+  {
    "id": 18,
    "title": "منحة شوارزمان للقيادة (Schwarzman)",
    "url": "/scholarships/schwarzman-scholars",
@@ -259,19 +280,6 @@
    "id": 21,
    "title": "منحة الحكومة اليابانية (MEXT)",
    "url": "/scholarships/mext-japan-scholarship",
-   "state": null,
-   "level": "info",
-   "issues": [
-    {
-     "level": "info",
-     "text": "بدون تواريخ دقيقة — الحالة تُحسب بالأشهر فقط"
-    }
-   ]
-  },
-  {
-   "id": 22,
-   "title": "منحة الحكومة الكورية الجنوبية (GKS)",
-   "url": "/scholarships/global-korea-scholarship-gks",
    "state": null,
    "level": "info",
    "issues": [
@@ -324,12 +332,12 @@
    "id": 28,
    "title": "تمويل الدكتوراه الكامل في جامعة هارفارد",
    "url": "/scholarships/harvard-phd-funding",
-   "state": "مفتوحة (تغلق 15 ديسمبر 2026)",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
    "level": "info",
    "issues": [
     {
      "level": "info",
-     "text": "تغلق خلال 1 يوم — وقت مناسب لبوست تذكير"
+     "text": "مغلقة منذ 15 ديسمبر 2026، والدورة القادمة متوقعة حوالي سبتمبر 2027"
     }
    ]
   },
@@ -337,12 +345,12 @@
    "id": 29,
    "title": "تمويل الدراسات العليا في معهد MIT",
    "url": "/scholarships/mit-graduate-funding",
-   "state": "مفتوحة (تغلق 15 ديسمبر 2026)",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
    "level": "info",
    "issues": [
     {
      "level": "info",
-     "text": "تغلق خلال 1 يوم — وقت مناسب لبوست تذكير"
+     "text": "مغلقة منذ 15 ديسمبر 2026، والدورة القادمة متوقعة حوالي سبتمبر 2027"
     }
    ]
   },
@@ -402,7 +410,7 @@
    "id": 36,
    "title": "جامعة محمد بن زايد للذكاء الاصطناعي (MBZUAI)",
    "url": "/scholarships/mbzuai-scholarship",
-   "state": "مفتوحة (تغلق 15 ديسمبر 2026)",
+   "state": "مغلقة — الدورة القادمة لم تُسجّل بعد",
    "level": "info",
    "issues": [
     {
@@ -411,7 +419,7 @@
     },
     {
      "level": "info",
-     "text": "تغلق خلال 1 يوم — وقت مناسب لبوست تذكير"
+     "text": "مغلقة منذ 15 ديسمبر 2026، والدورة القادمة متوقعة حوالي سبتمبر 2027"
     }
    ]
   },
@@ -480,18 +488,18 @@
    "issues": []
   },
   {
-   "id": 13,
-   "title": "منحة المعهد السويدي للمهنيين (SI Scholarship)",
-   "url": "/scholarships/swedish-institute-scholarship-global-professionals",
-   "state": "مفتوحة (تغلق 15 يناير 2027)",
+   "id": 12,
+   "title": "منحة إيفل الفرنسية للتميز (Eiffel)",
+   "url": "/scholarships/eiffel-excellence-scholarship-france",
+   "state": "مفتوحة (تغلق 6 يناير 2027)",
    "level": "ok",
    "issues": []
   },
   {
-   "id": 15,
-   "title": "منحة جامعة كاوست السعودية (KAUST)",
-   "url": "/scholarships/kaust-fellowship",
-   "state": "مفتوحة (تغلق 3 يناير 2027)",
+   "id": 13,
+   "title": "منحة المعهد السويدي للمهنيين (SI Scholarship)",
+   "url": "/scholarships/swedish-institute-scholarship-global-professionals",
+   "state": "مفتوحة (تغلق 15 يناير 2027)",
    "level": "ok",
    "issues": []
   },
