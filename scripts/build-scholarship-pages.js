@@ -88,7 +88,7 @@ ${bodyHeader}    <main class="flex-grow">
                     <span class="text-navy-900">${esc(p.short)}</span>
                 </nav>
 
-                <div class="relative rounded-3xl overflow-hidden shadow-2xl mb-10 fade-slide-up">
+                <div class="on-media relative rounded-3xl overflow-hidden shadow-2xl mb-10 fade-slide-up">
                     <img src="${esc(img)}" alt="${esc(p.short)} - ${esc(p.country)}" width="1200" height="630" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/85 to-navy-900/40"></div>
                     <div class="relative p-6 sm:p-10 pt-24 sm:pt-32 space-y-4 text-white">

@@ -1102,7 +1102,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
                 <!-- Hero -->
-                <div class="relative rounded-3xl overflow-hidden shadow-xl fade-slide-up">
+                <div class="on-media relative rounded-3xl overflow-hidden shadow-xl fade-slide-up">
                     <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=70" alt="أجواء دراسية أكاديمية" loading="lazy" class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-b from-navy-900/90 via-navy-900/85 to-navy-900/90"></div>
                     <div class="relative z-10 text-center max-w-3xl mx-auto py-12 sm:py-16 px-6 space-y-3">
@@ -1205,7 +1205,7 @@
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch fade-slide-up" style="animation-delay:.05s">
                         <div class="bg-white rounded-3xl shadow-md border border-slate-200 hover:border-gold-500 hover:shadow-xl transition-all duration-300 overflow-hidden group flex flex-col h-full">
-                            <div class="relative h-48 overflow-hidden shrink-0">
+                            <div class="on-media relative h-48 overflow-hidden shrink-0">
                                 <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=70" alt="منح دراسية دولية" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/50 to-transparent"></div>
                                 <div class="absolute top-4 right-4 w-14 h-14 bg-navy-900/90 text-gold-400 rounded-2xl flex items-center justify-center text-2xl shadow-md border border-gold-500/30">
@@ -1224,7 +1224,7 @@
                             </div>
                         </div>
                         <div class="bg-white rounded-3xl shadow-md border border-slate-200 hover:border-gold-500 hover:shadow-xl transition-all duration-300 overflow-hidden group flex flex-col h-full">
-                            <div class="relative h-48 overflow-hidden shrink-0">
+                            <div class="on-media relative h-48 overflow-hidden shrink-0">
                                 <img src="https://images.pexels.com/photos/159775/library-la-trobe-study-students-159775.jpeg?auto=compress&cs=tinysrgb&w=800" alt="القبول الجامعي المباشر" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/50 to-transparent"></div>
                                 <div class="absolute top-4 right-4 w-14 h-14 bg-navy-900/90 text-gold-400 rounded-2xl flex items-center justify-center text-2xl shadow-md border border-gold-500/30">
@@ -1243,7 +1243,7 @@
                             </div>
                         </div>
                         <div class="bg-white rounded-3xl shadow-md border border-slate-200 hover:border-gold-500 hover:shadow-xl transition-all duration-300 overflow-hidden group flex flex-col h-full">
-                            <div class="relative h-48 overflow-hidden shrink-0">
+                            <div class="on-media relative h-48 overflow-hidden shrink-0">
                                 <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="الاستشارات الأكاديمية" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/50 to-transparent"></div>
                                 <div class="absolute top-4 right-4 w-14 h-14 bg-navy-900/90 text-gold-400 rounded-2xl flex items-center justify-center text-2xl shadow-md border border-gold-500/30">
@@ -3693,7 +3693,7 @@
                 const card = document.createElement('div');
                 card.className = "bg-white rounded-3xl shadow-lg border border-slate-200 flex flex-col justify-between hover:shadow-2xl hover:-translate-y-1 hover:border-gold-500/50 transition-all duration-300 relative group overflow-hidden";
                 card.innerHTML = `
-                    <div class="relative h-[140px] overflow-hidden shrink-0">
+                    <div class="on-media relative h-[140px] overflow-hidden shrink-0">
                         <img src="${sch.image}" alt="${sch.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/30 to-transparent"></div>
                         <button onclick="toggleFavorite(${sch.id}, event)" class="absolute top-3 left-3 text-2xl z-10 ${isFav ? 'text-gold-400' : 'text-white/80 hover:text-gold-400'} transition-all transform hover:scale-110 active:scale-95 drop-shadow-lg">
