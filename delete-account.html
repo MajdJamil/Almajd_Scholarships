@@ -27,16 +27,12 @@
     <!-- theme:start (يُضاف من scripts/apply-theme.js) -->
     <script>(function(){var t=null;try{t=localStorage.getItem('almajd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
     <link rel="stylesheet" href="/assets/theme.css">
-    <script src="/assets/theme.js" defer></script>
     <!-- theme:end -->
 </head>
 <body class="bg-slateLight text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-gold-500 selection:text-navy-900">
 
     <div class="ticker-wrap py-2 hidden sm:block">
         <div class="ticker">
-            <span class="ticker-item"><i class="fa-solid fa-bell text-gold-400 ml-2"></i>عاجل: تم قبول الطالب أحمد محمود في المنحة التركية (تخصص هندسة برمجيات)</span>
-            <span class="ticker-item"><i class="fa-solid fa-bell text-gold-400 ml-2"></i>عاجل: قبول الطالبة سارة عبدالله في منحة Stipendium Hungaricum (طب بشري)</span>
-            <span class="ticker-item"><i class="fa-solid fa-bell text-gold-400 ml-2"></i>عاجل: إعلان نتائج منحة إيراسموس موندوس للعام الأكاديمي الجديد</span>
         </div>
     </div>
 
@@ -83,15 +79,68 @@
             <a href="/#contact" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">تواصل معنا</a>
         </div>
     </header>
+    <!-- theme-toggle:start (من assets/theme.js — عدّل هناك ثم شغّل scripts/apply-theme.js) -->
+    <script>
+(function () {
+    var KEY = 'almajd-theme', root = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    var buttons = [];
+    function stored() { try { var t = localStorage.getItem(KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
+    function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+    function paint() {
+        var light = current() === 'light';
+        var en = root.lang === 'en';
+        var label = light ? (en ? 'Switch to dark mode' : 'التبديل للوضع الغامق') : (en ? 'Switch to light mode' : 'التبديل للوضع الفاتح');
+        buttons.forEach(function (b) { b.textContent = light ? '🌙' : '☀️'; b.setAttribute('aria-label', label); b.title = label; });
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', light ? '#FFFFFF' : '#150B33');
+    }
+    var timer;
+    function apply(theme) {
+        root.classList.add('theme-anim');
+        root.setAttribute('data-theme', theme);
+        clearTimeout(timer);
+        timer = setTimeout(function () { root.classList.remove('theme-anim'); }, 350);
+        paint();
+    }
+    function make() {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'theme-toggle';
+        b.addEventListener('click', function () {
+            var next = current() === 'light' ? 'dark' : 'light';
+            try { localStorage.setItem(KEY, next); } catch (e) {}
+            apply(next);
+        });
+        buttons.push(b);
+        return b;
+    }
+    var menu = document.getElementById('menu-btn');
+    var bar = menu ? menu.parentNode : document.querySelector('header .flex.items-center.justify-between');
+    if (bar) {
+        var wrap = document.createElement('div');
+        wrap.className = 'flex items-center gap-2';
+        wrap.appendChild(make());
+        if (menu) { bar.insertBefore(wrap, menu); wrap.appendChild(menu); } else bar.appendChild(wrap);
+    } else {
+        var fixed = make();
+        fixed.style.cssText = 'position:fixed;bottom:1rem;inset-inline-end:1rem;z-index:60';
+        document.body.appendChild(fixed);
+    }
+    paint();
+    if (media && media.addEventListener) media.addEventListener('change', function (e) { if (!stored()) apply(e.matches ? 'light' : 'dark'); });
+    window.addEventListener('storage', function (e) { if (e.key === KEY && stored()) apply(stored()); });
+})();
+    </script>
+    <!-- theme-toggle:end -->
 
     <main class="flex-grow">
         <div class="hero-gradient text-white py-14"><div class="max-w-3xl mx-auto px-4"><span class="inline-block text-xs font-bold bg-white/10 border border-gold-500/40 text-gold-400 rounded-full px-4 py-1.5 mb-4">صفحة قانونية</span>
             <h1 class="text-3xl sm:text-4xl font-black">حذف الحساب والبيانات</h1><p class="text-slate-300 mt-3">منصة المجد التعليمية — الموقع وتطبيق أندرويد «منصة المجد»</p></div></div>
         <div class="max-w-3xl mx-auto px-4 py-10 space-y-5">
-<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">كيف تطلب حذف حسابك</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><ol class="list-decimal pr-5 space-y-2"><li>أرسل رسالة إلى <a class="text-gold-700 font-bold" href="mailto:almajd.admissions@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8">almajd.admissions@gmail.com</a> بعنوان <b>«طلب حذف حساب»</b>.</li><li>أرسلها من <b>نفس البريد الإلكتروني المسجّل في حسابك</b> حتى نتأكد أنك صاحب الحساب.</li><li>سنؤكد لك الحذف خلال <b>7 أيام</b> كحد أقصى.</li></ol></div></section>
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">كيف تطلب حذف حسابك</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><ol class="list-decimal pr-5 space-y-2"><li>أرسل رسالة إلى <a class="text-gold-700 font-bold" href="mailto:info@almajdedu.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8">info@almajdedu.com</a> بعنوان <b>«طلب حذف حساب»</b>.</li><li>أرسلها من <b>نفس البريد الإلكتروني المسجّل في حسابك</b> حتى نتأكد أنك صاحب الحساب.</li><li>سنؤكد لك الحذف خلال <b>7 أيام</b> كحد أقصى.</li></ol></div></section>
 <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">ما الذي يُحذف</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><ul class="list-disc pr-5 space-y-2"><li>حسابك (الاسم والبريد الإلكتروني وكلمة المرور).</li><li>ملفك الأكاديمي (المعدل والدرجة المستهدفة ومستوى اللغة ورقم الهاتف).</li><li>قائمة المنح المفضلة وطلبات الاستشارة المرتبطة بحسابك.</li></ul></div></section>
 <section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">ما الذي قد يبقى</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><p>إحصاءات الزيارات المجهولة والمجمّعة (مثل عدد زيارات الصفحات) لا ترتبط بشخصك ولا يمكن ربطها بحسابك، لذلك تبقى. ولا نحتفظ بأي بيانات شخصية بعد الحذف إلا إذا ألزمنا القانون بذلك.</p></div></section>
-<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">حذف جزء من بياناتك فقط</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><p>إذا أردت حذف بيانات معينة دون حذف الحساب (مثل رقم الهاتف أو الملف الأكاديمي)، اذكر ذلك في رسالتك إلى almajd.admissions@gmail.com.</p></div></section>
+<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">حذف جزء من بياناتك فقط</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]"><p>إذا أردت حذف بيانات معينة دون حذف الحساب (مثل رقم الهاتف أو الملف الأكاديمي)، اذكر ذلك في رسالتك إلى info@almajdedu.com.</p></div></section>
         </div>
     </main>
     <footer class="bg-navy-900 text-white border-t border-gold-500/30 pt-16 pb-10">
@@ -119,7 +168,7 @@
                         <a href="https://wa.me/970567892330?text=مرحباً،%20أرغب%20بحجز%20استشارة%20أكاديمية%20مع%20منصة%20المجد" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-brands fa-whatsapp text-lg"></i></a>
                         <a href="https://www.instagram.com/almajd.scholarships" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-brands fa-instagram text-lg"></i></a>
                         <a href="https://t.me/almajdScholarships" target="_blank" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-brands fa-telegram text-lg"></i></a>
-                        <a href="mailto:almajd.admissions@gmail.com" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-solid fa-envelope text-lg"></i></a>
+                        <a href="mailto:info@almajdedu.com" class="w-10 h-10 rounded-full bg-navy-800 hover:bg-gold-500 hover:text-navy-900 flex items-center justify-center transition shadow"><i class="fa-solid fa-envelope text-lg"></i></a>
                     </div>
                 </div>
             </div>
