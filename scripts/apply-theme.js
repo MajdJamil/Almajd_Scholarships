@@ -10,9 +10,9 @@ const BLOCK = [
 ].join('\n');
 
 // زر التبديل: كود assets/theme.js مضمّن بعد </header> مباشرة، حتى يظهر مع أول رسم للصفحة حتى على النت البطيء
-const code = fs.readFileSync(path.join(ROOT, 'assets/theme.js'), 'utf8').replace(/\r\n/g, '\n')
+const code = ['theme.js', 'header-fit.js'].map(f => fs.readFileSync(path.join(ROOT, 'assets', f), 'utf8')).join('\n').replace(/\r\n/g, '\n')
     .split('\n').filter(l => l.trim() && !l.trim().startsWith('//')).join('\n');
-const TOGGLE = '    <!-- theme-toggle:start (من assets/theme.js — عدّل هناك ثم شغّل scripts/apply-theme.js) -->\n    <script>\n' + code + '\n    </script>\n    <!-- theme-toggle:end -->';
+const TOGGLE = '    <!-- theme-toggle:start (من assets/theme.js و header-fit.js — عدّل هناك ثم شغّل scripts/apply-theme.js) -->\n    <script>\n' + code + '\n    </script>\n    <!-- theme-toggle:end -->';
 
 const list = dir => fs.existsSync(path.join(ROOT, dir)) ? fs.readdirSync(path.join(ROOT, dir)).filter(f => f.endsWith('.html')).map(f => path.join(dir, f)) : [];
 let changed = 0;

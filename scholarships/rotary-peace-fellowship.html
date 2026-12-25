@@ -80,7 +80,7 @@
                 </nav>
 
                 <div class="hidden sm:flex items-center gap-3">
-                    <a href="/#contact" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 text-navy-900 font-extrabold px-4.5 py-2.5 rounded-xl shadow-lg hover:gold-glow transition-all duration-300 text-sm">
+                    <a href="/#contact" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 text-navy-900 font-extrabold px-4 py-2.5 whitespace-nowrap rounded-xl shadow-lg hover:gold-glow transition-all duration-300 text-sm">
                         <i class="fa-solid fa-calendar-check ml-1.5"></i>احجز استشارة
                     </a>
                 </div>
@@ -101,7 +101,7 @@
             <a href="/#contact" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">تواصل معنا</a>
         </div>
     </header>
-    <!-- theme-toggle:start (من assets/theme.js — عدّل هناك ثم شغّل scripts/apply-theme.js) -->
+    <!-- theme-toggle:start (من assets/theme.js و header-fit.js — عدّل هناك ثم شغّل scripts/apply-theme.js) -->
     <script>
 (function () {
     var KEY = 'almajd-theme', root = document.documentElement;
@@ -151,6 +151,40 @@
     paint();
     if (media && media.addEventListener) media.addEventListener('change', function (e) { if (!stored()) apply(e.matches ? 'light' : 'dark'); });
     window.addEventListener('storage', function (e) { if (e.key === KEY && stored()) apply(stored()); });
+})();
+(function () {
+    var header = document.querySelector('header'), nav = header && header.querySelector('nav'), menu = document.getElementById('menu-btn');
+    if (!nav || !menu) return;
+    var row = nav.parentElement, brand = row.firstElementChild, actions = nav.nextElementSibling;
+    var suffix = brand.querySelector('.tracking-wide > span');
+    if (suffix) suffix.classList.add('hdr-suffix');
+    var icon = actions.querySelector('.fa-calendar-check');
+    if (icon) icon.parentElement.classList.add('hdr-book');
+    row.classList.add('hdr-row');
+    actions.classList.add('hdr-actions');
+    header.classList.add('hdr-fit');
+    var LEVELS = [['hdr-nav'], ['hdr-nav', 'hdr-compact'], ['hdr-nav', 'hdr-compact', 'hdr-short'],
+        [], ['hdr-compact'], ['hdr-compact', 'hdr-short'], ['hdr-compact', 'hdr-icon']];
+    var ALL = ['hdr-nav', 'hdr-compact', 'hdr-short', 'hdr-icon'];
+    function fits() {
+        var need = 0, n = 0;
+        Array.prototype.forEach.call(row.children, function (el) { if (el.offsetWidth) { need += el.offsetWidth; n++; } });
+        var cs = getComputedStyle(row);
+        return need + (n - 1) * 12 <= row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    }
+    function fit() {
+        for (var i = 0; i < LEVELS.length; i++) {
+            ALL.forEach(function (c) { header.classList.toggle(c, LEVELS[i].indexOf(c) > -1); });
+            if (fits()) return;
+        }
+    }
+    var queued = false;
+    function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; fit(); }); }
+    fit();
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+    if (document.fonts) { document.fonts.ready.then(queue); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', queue); }
+    new MutationObserver(queue).observe(actions, { childList: true, subtree: true, characterData: true });
 })();
     </script>
     <!-- theme-toggle:end -->

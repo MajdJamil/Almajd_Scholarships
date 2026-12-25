@@ -76,3 +76,23 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: .75rem; border: 1px solid rgb(var(--t-gold) / .35); background: rgb(var(--t-band-2)); font-size: 1.1rem; line-height: 1; cursor: pointer; }
 .theme-toggle:hover { background: rgb(var(--t-band-3)); }
 .theme-toggle:focus-visible { outline: 2px solid rgb(var(--t-gold)); outline-offset: 2px; }
+
+/* ===== الشريط العلوي: سطر واحد دايماً (المنطق في assets/header-fit.js) ===== */
+header .tracking-wide, header nav > * { white-space: nowrap; }
+.hdr-fit .hdr-row > * { flex-shrink: 0; }
+.hdr-fit nav { display: none !important; }
+.hdr-fit.hdr-nav nav { display: flex !important; }
+.hdr-fit #menu-btn { display: block !important; }
+.hdr-fit.hdr-nav #menu-btn, .hdr-fit.hdr-nav #mobile-menu { display: none !important; }
+.hdr-fit:not(.hdr-nav) #mobile-menu:not(.hidden) { display: block !important; }
+.hdr-fit.hdr-nav > div:first-child { max-width: 100rem; }
+.hdr-fit .hdr-actions { display: flex !important; }
+.hdr-fit.hdr-compact > div:first-child { padding-inline: 0.75rem; }
+.hdr-fit.hdr-compact .tracking-wide { font-size: 1.25rem; }
+.hdr-fit.hdr-compact nav { gap: 0.375rem; font-size: 0.8125rem; }
+.hdr-fit.hdr-compact nav i { display: none; }
+.hdr-fit.hdr-compact .hdr-actions { gap: 0.5rem; }
+.hdr-fit.hdr-compact .hdr-actions button > span.hidden { display: none; }
+.hdr-fit.hdr-short .hdr-suffix, .hdr-fit.hdr-icon .tracking-wide { display: none; }
+@media (max-width: 639px) { .hdr-fit .hdr-actions > :not(.hdr-book) { display: none !important; } }
+@media (max-width: 359px) { .hdr-fit .hdr-book { padding-inline: 0.5rem; font-size: 0.75rem; } }
