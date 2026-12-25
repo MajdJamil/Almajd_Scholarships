@@ -31,7 +31,7 @@ const footer = tpl.slice(tpl.indexOf('    <footer'))
     .replace(/<script>recordArticleView\([^)]*\);<\/script>\n/, '');
 const tailHead = (() => { // ما بعد الوصف من رأس الصفحة: الخطوط والتنسيق والسكربتات (بدون العناوين الخاصة بالمقال)
     const h = tpl.slice(0, tpl.indexOf('</head>'));
-    return h.slice(h.indexOf('    <link rel="preconnect" href="https://cdnjs.cloudflare.com">'));
+    return h.slice(h.indexOf('    <link rel="preconnect" href="https://fonts.googleapis.com">'));
 })();
 
 const WA = 'https://wa.me/970567892330?text=';
@@ -88,7 +88,7 @@ ${bodyHeader}    <main class="flex-grow">
                     <span class="text-navy-900">${esc(p.short)}</span>
                 </nav>
 
-                <div class="on-media relative rounded-3xl overflow-hidden shadow-2xl mb-10 fade-slide-up">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl mb-10 fade-slide-up">
                     <img src="${esc(img)}" alt="${esc(p.short)} - ${esc(p.country)}" width="1200" height="630" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/85 to-navy-900/40"></div>
                     <div class="relative p-6 sm:p-10 pt-24 sm:pt-32 space-y-4 text-white">

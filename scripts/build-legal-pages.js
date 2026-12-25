@@ -5,10 +5,10 @@ const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const tpl = read('guides/romanian-government-scholarship.html');
 const headTpl = tpl.slice(0, tpl.indexOf('<meta charset="UTF-8">'));
-const tailHead = (() => { const h = tpl.slice(0, tpl.indexOf('</head>')); return h.slice(h.indexOf('    <link rel="preconnect" href="https://cdnjs.cloudflare.com">')); })();
+const tailHead = (() => { const h = tpl.slice(0, tpl.indexOf('</head>')); return h.slice(h.indexOf('    <link rel="preconnect" href="https://fonts.googleapis.com">')); })();
 const bodyHeader = tpl.slice(tpl.indexOf('<body'), tpl.indexOf('    <main class="flex-grow">')).replace('border-b-2 border-gold-500 text-gold-400">أسرار القبول', 'border-b-2 border-transparent">أسرار القبول');
 const footer = tpl.slice(tpl.indexOf('    <footer')).replace(/<script>recordArticleView\([^)]*\);<\/script>\n/, '');
-const EMAIL = 'info@almajdedu.com';
+const EMAIL = 'almajd.admissions@gmail.com';
 const sec = (t, body) => `<section class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm"><h2 class="text-xl font-black text-navy-900 mb-3">${t}</h2><div class="text-slate-700 leading-loose space-y-3 text-[15px]">${body}</div></section>`;
 
 function page(slug, title, desc, h1, sub, sections) {
