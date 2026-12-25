@@ -5,7 +5,7 @@ const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const tpl = read('guides/romanian-government-scholarship.html');
 const headTpl = tpl.slice(0, tpl.indexOf('<meta charset="UTF-8">'));
-const tailHead = (() => { const h = tpl.slice(0, tpl.indexOf('</head>')); return h.slice(h.indexOf('    <link rel="preconnect" href="https://fonts.googleapis.com">')); })();
+const tailHead = (() => { const h = tpl.slice(0, tpl.indexOf('</head>')); return h.slice(h.indexOf('    <link rel="preconnect" href="https://cdnjs.cloudflare.com">')); })();
 const bodyHeader = tpl.slice(tpl.indexOf('<body'), tpl.indexOf('    <main class="flex-grow">')).replace('border-b-2 border-gold-500 text-gold-400">أسرار القبول', 'border-b-2 border-transparent">أسرار القبول');
 const footer = tpl.slice(tpl.indexOf('    <footer')).replace(/<script>recordArticleView\([^)]*\);<\/script>\n/, '');
 const EMAIL = 'almajd.admissions@gmail.com';

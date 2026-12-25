@@ -16,14 +16,12 @@
     <meta property="og:image" content="https://almajdedu.com/logo-full.png">
     <meta property="og:site_name" content="منصة المجد التعليمية">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://www.gstatic.com">
     <link rel="preconnect" href="https://firestore.googleapis.com">
 
     <link rel="stylesheet" href="assets/tailwind-output.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/fonts.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- ملاحظة: لا تجعل هذه السكربتات defer — سكربت تهيئة Firebase أدناه سطر inline (بلا src)، وattribute الـdefer لا يُطبَّق على السكربتات الـinline إطلاقاً حسب مواصفات HTML، فسيُنفَّذ فوراً قبل انتهاء تحميل مكتبات Firebase المؤجلة ويسبب خطأ "firebase is not defined". جُرِّب هذا فعلياً وتم التراجع عنه لهذا السبب تحديداً. -->
@@ -52,6 +50,11 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="المجد">
     <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+    <!-- theme:start (يُضاف من scripts/apply-theme.js) -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('almajd-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})();</script>
+    <link rel="stylesheet" href="/assets/theme.css">
+    <script src="/assets/theme.js" defer></script>
+    <!-- theme:end -->
 </head>
 <body class="bg-slateLight text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-gold-500 selection:text-navy-900">
 
@@ -103,7 +106,7 @@
                         <span class="hidden md:inline">المفضلة</span>
                         <span id="fav-counter" class="bg-gold-500 text-navy-900 text-xs font-black px-1.5 py-0.5 rounded-full">0</span>
                     </button>
-                    <button onclick="switchView('contact')" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 text-navy-900 font-extrabold px-4.5 py-2.5 rounded-xl shadow-lg hover:gold-glow transition-all duration-300 text-sm">
+                    <button onclick="switchView('contact')" class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 text-navy-900 font-extrabold px-4 py-2.5 whitespace-nowrap rounded-xl shadow-lg hover:gold-glow transition-all duration-300 text-sm">
                         <i class="fa-solid fa-calendar-check ml-1.5"></i>احجز استشارة
                     </button>
                     <div id="auth-nav-container"></div>
@@ -190,7 +193,7 @@
                                             <span class="text-xs text-slate-300">منح دولية رسمية</span>
                                         </div>
                                         <div class="bg-navy-900/80 p-3 rounded-2xl border border-gold-500/20 text-center">
-                                            <span class="block text-2xl font-black text-gold-400 country-count">20+</span>
+                                            <span class="block text-2xl font-black text-gold-400 country-count">23</span>
                                             <span class="text-xs text-slate-300">دولة حول العالم</span>
                                         </div>
                                     </div>
@@ -267,20 +270,20 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                         <div class="space-y-2">
-                            <div class="text-3xl sm:text-5xl font-black text-gold-400"><i class="fa-solid fa-circle-check"></i></div>
-                            <div class="text-slate-300 font-medium text-sm sm:text-base">منح دولية موثقة بروابط رسمية</div>
+                            <div class="text-3xl sm:text-5xl font-black text-gold-400"><span class="country-count">23</span></div>
+                            <div class="text-slate-300 font-medium text-sm sm:text-base">دولة مغطاة</div>
                         </div>
                         <div class="space-y-2">
                             <div class="text-3xl sm:text-5xl font-black text-gold-400">100%</div>
-                            <div class="text-slate-300 font-medium text-sm sm:text-base">روابط تقديم أصلية ومباشرة</div>
+                            <div class="text-slate-300 font-medium text-sm sm:text-base">روابط رسمية</div>
                         </div>
                         <div class="space-y-2">
-                            <div class="text-3xl sm:text-5xl font-black text-gold-400 student-count" data-format="suffix">2,400+</div>
-                            <div class="text-slate-300 font-medium text-sm sm:text-base">طالب مستفيد وموجه سنوياً</div>
+                            <div class="text-3xl sm:text-5xl font-black text-gold-400"><span class="open-count">—</span></div>
+                            <div class="text-slate-300 font-medium text-sm sm:text-base">منحة مفتوحة الآن</div>
                         </div>
                         <div class="space-y-2">
-                            <div class="text-3xl sm:text-5xl font-black text-gold-400 success-rate-count">95%</div>
-                            <div class="text-slate-300 font-medium text-sm sm:text-base">نسبة نجاح القبولات الجامعية</div>
+                            <div class="text-3xl sm:text-5xl font-black text-gold-400"><bdi dir="ltr">~150</bdi></div>
+                            <div class="text-slate-300 font-medium text-sm sm:text-base">طالب ضمن مبادرة يد الخير</div>
                         </div>
                     </div>
                 </div>
@@ -293,34 +296,7 @@
                 <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
                     <span class="bg-brandGreen-500 text-white font-bold px-4 py-1.5 rounded-full text-sm inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check"></i> قصص موثقة</span>
                     <h2 class="text-3xl sm:text-5xl font-black text-navy-900">قصص ملهمة من رحلة طلابنا</h2>
-                    <p class="text-slate-600 text-lg">نفتخر في منصة المجد بمرافقة رحلة طلبتنا نحو المنح والجامعات العالمية. هذه قصص حقيقية وموثقة لطلاب حصلوا على قبولهم بمرافقة فريق المجد.</p>
-                </div>
-
-                <!-- لمحة عن نشاط المنصة -->
-                <div class="bg-navy-900 rounded-3xl p-8 mb-16 shadow-2xl border border-gold-500/30 text-center">
-                    <h3 class="text-2xl font-bold text-white mb-8">لمحة تقريبية عن نشاط منصة المجد</h3>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        <div class="bg-navy-800 p-6 rounded-2xl border border-slate-700">
-                            <i class="fa-solid fa-flag-usa text-4xl text-gold-400 mb-3"></i>
-                            <div class="text-3xl font-black text-white">42</div>
-                            <div class="text-sm text-slate-300">قبول في أمريكا وكندا</div>
-                        </div>
-                        <div class="bg-navy-800 p-6 rounded-2xl border border-slate-700">
-                            <i class="fa-solid fa-earth-europe text-4xl text-gold-400 mb-3"></i>
-                            <div class="text-3xl font-black text-white">128</div>
-                            <div class="text-sm text-slate-300">قبول في أوروبا (شنغن)</div>
-                        </div>
-                        <div class="bg-navy-800 p-6 rounded-2xl border border-slate-700">
-                            <i class="fa-solid fa-mosque text-4xl text-gold-400 mb-3"></i>
-                            <div class="text-3xl font-black text-white">215</div>
-                            <div class="text-sm text-slate-300">قبول في تركيا وماليزيا</div>
-                        </div>
-                        <div class="bg-navy-800 p-6 rounded-2xl border border-slate-700">
-                            <i class="fa-solid fa-user-doctor text-4xl text-gold-400 mb-3"></i>
-                            <div class="text-3xl font-black text-white">85</div>
-                            <div class="text-sm text-slate-300">قبول تخصصات طبية</div>
-                        </div>
-                    </div>
+                    <p class="text-slate-600 text-lg">نفتخر في منصة المجد بمرافقة رحلة طلبتنا نحو المنح والجامعات العالمية. هذه قصص حقيقية وموثقة لطلاب حققوا قبولاً أو تأهّلوا بمرافقة فريق المجد.</p>
                 </div>
 
                 <!-- آراء الطلبة وقصص النجاح -->
@@ -1287,6 +1263,50 @@
                         </div>
                     </div>
 
+                    <!-- تجهيز ملفات المنح -->
+                    <div id="file-preparation" class="mt-12 bg-white rounded-3xl border border-gold-500/40 shadow-xl p-6 sm:p-10 fade-slide-up">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 shrink-0 bg-navy-900/10 text-gold-700 rounded-2xl flex items-center justify-center text-2xl border border-gold-500/30"><i class="fa-solid fa-folder-open"></i></div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-navy-900">تجهيز ملفات المنح</h3>
+                        </div>
+                        <ul class="divide-y divide-gold-500/20">
+                            <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-navy-900">مراجعة أولى لملفك</div>
+                                </div>
+                                <span class="shrink-0 text-sm font-black text-gold-700 bg-gold-500/10 border border-gold-500/30 rounded-full px-4 py-1.5">مجانية</span>
+                            </li>
+                            <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-navy-900">باقة الملف الكامل</div>
+                                    <div class="text-sm text-slate-500 mt-1">سيرة ذاتية + بيان شخصي + دليل ونقاط مساعدة لرسالتين توصية (بيكتبها ويوقّعها الموصي)</div>
+                                </div>
+                                <span class="shrink-0 text-sm font-black text-gold-700 bg-gold-500/10 border border-gold-500/30 rounded-full px-4 py-1.5">150 شيكل</span>
+                            </li>
+                            <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-navy-900">استشارة أونلاين</div>
+                                    <div class="text-sm text-slate-500 mt-1">ساعة كاملة</div>
+                                </div>
+                                <span class="shrink-0 text-sm font-black text-gold-700 bg-gold-500/10 border border-gold-500/30 rounded-full px-4 py-1.5">50 شيكل</span>
+                            </li>
+                            <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-navy-900">التصديقات والترجمة</div>
+                                </div>
+                                <span class="shrink-0 text-sm font-black text-gold-700 bg-gold-500/10 border border-gold-500/30 rounded-full px-4 py-1.5">حسب الورقة</span>
+                            </li>
+                            <li class="flex flex-wrap items-center justify-between gap-3 py-4">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-navy-900">التقديم على المنحة</div>
+                                </div>
+                                <span class="shrink-0 text-sm font-black text-gold-700 bg-gold-500/10 border border-gold-500/30 rounded-full px-4 py-1.5">حسب المنحة</span>
+                            </li>
+                        </ul>
+                        <p class="mt-5 text-sm font-bold text-slate-700 bg-slateLight border border-slate-200 rounded-2xl p-4"><i class="fa-solid fa-circle-info text-gold-700 ml-1"></i> ما في ضمان للقبول أو المنحة أو الفيزا أو السفر.</p>
+                        <a href="https://wa.me/970567892330?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%85%D9%84%D9%81%20%D8%A7%D9%84%D9%85%D9%86%D8%AD%D8%A9" target="_blank" rel="noopener" class="mt-5 inline-flex w-full sm:w-auto justify-center items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 text-navy-900 font-extrabold px-8 py-3.5 rounded-xl shadow-lg transition-all duration-300"><i class="fa-brands fa-whatsapp"></i> ابدأ بالمراجعة المجانية</a>
+                    </div>
+
                     <!-- بطاقة حالة قبول (نموذج توضيحي) -->
                     <div class="mt-12 bg-navy-900 rounded-3xl border border-gold-500/30 shadow-2xl p-8 sm:p-10 relative overflow-hidden fade-slide-up" style="animation-delay:.1s">
                         <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-gold-500/10 rounded-full blur-3xl"></div>
@@ -1327,20 +1347,20 @@
                     <!-- شريط الأرقام -->
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-8 fade-slide-up" style="animation-delay:.15s">
                         <div class="bg-white border border-gold-500/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all duration-300">
-                            <div class="text-3xl sm:text-4xl font-black text-gold-700"><i class="fa-solid fa-circle-check"></i></div>
-                            <div class="text-sm text-slate-500 font-bold mt-1.5">منح موثقة</div>
-                        </div>
-                        <div class="bg-white border border-gold-500/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all duration-300">
-                            <div class="text-3xl sm:text-4xl font-black text-gold-700 success-rate-count">95%</div>
-                            <div class="text-sm text-slate-500 font-bold mt-1.5">نسبة نجاح بالقبولات</div>
-                        </div>
-                        <div class="bg-white border border-gold-500/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all duration-300">
-                            <div class="text-3xl sm:text-4xl font-black text-gold-700 student-count" data-format="prefix">+2,400</div>
-                            <div class="text-sm text-slate-500 font-bold mt-1.5">طالب مستفيد</div>
+                            <div class="text-3xl sm:text-4xl font-black text-gold-700"><span class="country-count">23</span></div>
+                            <div class="text-sm text-slate-500 font-bold mt-1.5">دولة مغطاة</div>
                         </div>
                         <div class="bg-white border border-gold-500/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all duration-300">
                             <div class="text-3xl sm:text-4xl font-black text-gold-700">100%</div>
-                            <div class="text-sm text-slate-500 font-bold mt-1.5">روابط رسمية مباشرة</div>
+                            <div class="text-sm text-slate-500 font-bold mt-1.5">روابط رسمية</div>
+                        </div>
+                        <div class="bg-white border border-gold-500/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="text-3xl sm:text-4xl font-black text-gold-700"><span class="open-count">—</span></div>
+                            <div class="text-sm text-slate-500 font-bold mt-1.5">منحة مفتوحة الآن</div>
+                        </div>
+                        <div class="bg-white border border-gold-500/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all duration-300">
+                            <div class="text-3xl sm:text-4xl font-black text-gold-700"><bdi dir="ltr">~150</bdi></div>
+                            <div class="text-sm text-slate-500 font-bold mt-1.5">طالب ضمن مبادرة يد الخير</div>
                         </div>
                     </div>
 
@@ -1883,7 +1903,7 @@
                                 <p class="text-white/90 text-sm sm:text-base leading-loose">انطلاقاً من إيماننا بأن التعليم حق للجميع بغض النظر عن الإمكانيات المادية، أطلقت منصة المجد مبادرة "يد الخير" الخيرية، وقدّمنا من خلالها استشارات أكاديمية مجانية بالكامل لطلاب وطالبات في غزة والمنطقة — إيماناً منّا بأن دعم الطالب المستحق لا يجب أن يتوقف عند حاجز التكلفة.</p>
                             </div>
                             <div class="lg:col-span-4 flex flex-col items-center justify-center bg-white/15 rounded-2xl p-6 border border-white/25 text-center">
-                                <span class="text-4xl sm:text-5xl font-black text-white">+150 طالبًا وطالبة</span>
+                                <span class="text-4xl sm:text-5xl font-black text-white"><bdi dir="ltr">~150</bdi> طالبًا وطالبة</span>
                                 <span class="text-xs sm:text-sm text-white/90 font-bold mt-3">استفادوا من خدمات واستشارات مجانية ضمن مبادرة يد الخير</span>
                             </div>
                         </div>
@@ -3137,8 +3157,8 @@
         const SITE_STATS = {
             totalScholarships: scholarshipsData.length, // ديناميكي دائماً من المصفوفة الفعلية أعلاه
             totalCountries: document.querySelectorAll('#view-countries .grid.grid-cols-1.md\\:grid-cols-3.gap-8 > div').length, // ديناميكي دائماً: يُحسب من بطاقات الدول الفعلية بقسم view-countries
-            studentsHelped: 2400, // الرقم الموثق المؤكد سابقاً من إدارة المنصة
-            successRate: 95 // الرقم الموثق المؤكد سابقاً من إدارة المنصة
+            // عدد المنح المفتوحة اليوم — نفس تعريف «مفتوحة الآن» بخريطة المنح (بدون المتاحة على مدار العام)
+            get openScholarships() { return scholarshipsData.filter(s => getScholarshipStatus(s).type === 'open').length; }
         };
 
         // ===== Auth State & User Data =====
@@ -3488,9 +3508,9 @@
                 `;
             } else {
                 desktopContainer.innerHTML = `
-                    <button onclick="openAuthModal('login')" class="bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/30 px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition">
+                    <button onclick="openAuthModal('login')" aria-label="تسجيل الدخول / إنشاء حساب" title="تسجيل الدخول / إنشاء حساب" class="bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/30 px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 transition">
                         <i class="fa-solid fa-user"></i>
-                        <span class="hidden md:inline">تسجيل الدخول / إنشاء حساب</span>
+                        <span class="hidden md:inline xl:hidden">تسجيل الدخول / إنشاء حساب</span>
                     </button>
                 `;
                 mobileContainer.innerHTML = `
@@ -4738,12 +4758,8 @@
             renderMostReadGuides();
             showViewFromHash();
 
-            document.querySelectorAll('.country-count').forEach(el => el.textContent = SITE_STATS.totalCountries + '+');
-            document.querySelectorAll('.student-count').forEach(el => {
-                const formatted = SITE_STATS.studentsHelped.toLocaleString('en-US');
-                el.textContent = el.dataset.format === 'prefix' ? '+' + formatted : formatted + '+';
-            });
-            document.querySelectorAll('.success-rate-count').forEach(el => el.textContent = SITE_STATS.successRate + '%');
+            document.querySelectorAll('.country-count').forEach(el => el.textContent = SITE_STATS.totalCountries);
+            document.querySelectorAll('.open-count').forEach(el => el.textContent = SITE_STATS.openScholarships);
 
             renderAuthNav();
 

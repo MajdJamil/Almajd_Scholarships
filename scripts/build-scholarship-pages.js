@@ -31,7 +31,7 @@ const footer = tpl.slice(tpl.indexOf('    <footer'))
     .replace(/<script>recordArticleView\([^)]*\);<\/script>\n/, '');
 const tailHead = (() => { // ما بعد الوصف من رأس الصفحة: الخطوط والتنسيق والسكربتات (بدون العناوين الخاصة بالمقال)
     const h = tpl.slice(0, tpl.indexOf('</head>'));
-    return h.slice(h.indexOf('    <link rel="preconnect" href="https://fonts.googleapis.com">'));
+    return h.slice(h.indexOf('    <link rel="preconnect" href="https://cdnjs.cloudflare.com">'));
 })();
 
 const WA = 'https://wa.me/970567892330?text=';
