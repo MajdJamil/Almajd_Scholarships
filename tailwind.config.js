@@ -7,6 +7,7 @@ module.exports = {
         "./privacy.html",
         "./delete-account.html",
         "./guides/*.html",
+        "./book/*.html",
         "./scholarships/*.html",
         "./assets/*.js"
     ],

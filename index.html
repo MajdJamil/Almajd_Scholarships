@@ -80,11 +80,12 @@
                     </div>
                 </a>
 
-                <nav class="hidden xl:flex items-center gap-3 font-semibold text-slate-200 text-xs sm:text-sm">
+                <nav class="hidden xl:flex items-center gap-3 font-semibold text-slate-200 text-xs sm:text-xs">
                     <button onclick="switchView('home')" id="nav-home" class="nav-link hover:text-gold-400 transition-colors py-2 border-b-2 border-gold-500">الرئيسية</button>
                     <button onclick="switchView('scholarships')" id="nav-scholarships" class="nav-link hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent flex items-center gap-1">
                         دليل المنح
                     </button>
+                    <a href="/book/" class="hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">كتاب دليلك 2027</a>
                     <button onclick="switchView('testimonials')" id="nav-testimonials" class="nav-link hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent"><i class="fa-solid fa-certificate ml-1"></i>قصص طلابنا</button>
                     <button onclick="switchView('calculator')" id="nav-calculator" class="nav-link hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent"><i class="fa-solid fa-calculator ml-1"></i>حاسبة القبول</button>
                     <button onclick="switchView('countries')" id="nav-countries" class="nav-link hover:text-gold-400 transition-colors py-2 border-b-2 border-transparent">أدلة الدول</button>
@@ -118,6 +119,7 @@
         <div id="mobile-menu" class="hidden xl:hidden bg-navy-900 border-t border-navy-800 px-6 py-5 space-y-3 shadow-2xl max-h-[85vh] overflow-y-auto">
             <button onclick="switchView('home'); toggleMobileMenu()" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">الرئيسية</button>
             <button onclick="switchView('scholarships'); toggleMobileMenu()" class="block text-gold-400 font-bold py-2 w-full text-right">دليل المنح الدراسية العالمية</button>
+            <a href="/book/" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">كتاب دليلك 2027</a>
             <button onclick="switchView('testimonials'); toggleMobileMenu()" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right"><i class="fa-solid fa-certificate ml-1"></i>قصص طلابنا ونماذج توضيحية</button>
             <button onclick="switchView('calculator'); toggleMobileMenu()" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right"><i class="fa-solid fa-calculator ml-1"></i>حاسبة القبول والمعدل</button>
             <button onclick="switchView('countries'); toggleMobileMenu()" class="block text-slate-200 hover:text-gold-400 font-semibold py-2 w-full text-right">أدلة الدول وشروط التأشيرات</button>
@@ -159,14 +161,24 @@
                                     <i class="fa-solid fa-file-pen ml-2"></i> نموذج رسالة الدوافع المطور
                                 </button>
                             </div>
-                            <a href="/readiness" class="group inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-gold-500/40 rounded-2xl px-5 py-3 transition-all duration-300">
-                                <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-900 flex items-center justify-center text-lg shadow-lg"><i class="fa-solid fa-gauge-high"></i></span>
-                                <span class="text-right">
-                                    <span class="block text-white font-extrabold text-sm sm:text-base">جديد ✨ قدّيش أنت جاهز للمنحة؟</span>
-                                    <span class="block text-slate-300 text-xs font-semibold">اختبر جاهزيتك بدقيقة، وخذ بطاقتك للستوري</span>
-                                </span>
-                                <i class="fa-solid fa-arrow-left text-gold-400 group-hover:-translate-x-1 transition-transform"></i>
-                            </a>
+                            <div class="inline-flex flex-col items-stretch gap-4 max-w-full [&>a>span:nth-child(2)]:flex-1">
+                                <a href="/readiness" class="group inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-gold-500/40 rounded-2xl px-5 py-3 transition-all duration-300">
+                                    <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-900 flex items-center justify-center text-lg shadow-lg"><i class="fa-solid fa-gauge-high"></i></span>
+                                    <span class="text-right">
+                                        <span class="block text-white font-extrabold text-sm sm:text-base">جديد ✨ قدّيش أنت جاهز للمنحة؟</span>
+                                        <span class="block text-slate-300 text-xs font-semibold">اختبر جاهزيتك بدقيقة، وخذ بطاقتك للستوري</span>
+                                    </span>
+                                    <i class="fa-solid fa-arrow-left text-gold-400 group-hover:-translate-x-1 transition-transform"></i>
+                                </a>
+                                <a href="/book/" class="group inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-gold-500/40 rounded-2xl px-5 py-3 transition-all duration-300">
+                                    <span class="w-10 h-10 rounded-xl bg-gold-500 text-navy-900 flex items-center justify-center text-lg shadow-lg"><i class="fa-solid fa-book-open"></i></span>
+                                    <span class="text-right">
+                                        <span class="block text-white font-extrabold text-sm sm:text-base">جديد 📘 كتاب دليلك للسفر للدراسة 2027</span>
+                                        <span class="block text-slate-300 text-xs font-semibold">76 صفحة من التوجيهي لحد القبول · 30 ₪</span>
+                                    </span>
+                                    <i class="fa-solid fa-arrow-left text-gold-400 group-hover:-translate-x-1 transition-transform"></i>
+                                </a>
+                            </div>
                         </div>
                         <div class="lg:col-span-5 flex justify-center">
                             <div class="relative w-full max-w-md">
@@ -2294,6 +2306,7 @@
                     <h4 class="text-white font-bold text-lg">روابط سريعة</h4>
                     <div class="flex flex-col gap-2 text-slate-300 text-base md:items-center">
                         <button onclick="switchView('scholarships')" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">دليل المنح</button>
+                        <a href="/book/" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">كتاب دليلك 2027</a>
                         <button onclick="switchView('countries')" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">الدول الدراسية</button>
                         <button onclick="switchView('almadj360')" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">نظام المجد 360</button>
                         <button onclick="switchView('calculator')" class="hover:text-gold-400 transition-colors text-right md:text-center w-fit">حاسبة القبول</button>
